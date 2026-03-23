@@ -13,13 +13,13 @@ interface NewsBlogSectionProps {
 }
 
 /**
- * NewsBlogSection — Figma: Blog / 45 / (node 153472:8080)
+ * NewsBlogSection — Figma: Blog / 45 /
  *
- * Desktop: 64px horizontal padding, pt=20px, pb=64px, 36px gap
- * - Section title row with "See all" link
- * - 2-column card row with 48px gap
+ * Desktop (153472:8080): px=64, pt=20, pb=64, gap=36
+ *   - 2-column card row, 48px gap between cards
  *
- * Mobile: 20px padding, stacked single column
+ * Mobile (153472:7822): px=20, pt=24, pb=30, gap=30
+ *   - single column, 30px gap between cards
  */
 export function NewsBlogSection({
   title = "Știri",
@@ -30,12 +30,12 @@ export function NewsBlogSection({
 }: NewsBlogSectionProps) {
   return (
     <section className={cn("bg-white", className)}>
-      <Container className="pt-5 pb-16 flex flex-col gap-9">
+      <Container className="pt-6 pb-[30px] md:pt-5 md:pb-16 flex flex-col gap-[30px] md:gap-9">
         {/* Section header */}
         <SectionTitle title={title} linkText={linkText} linkHref={linkHref} />
 
-        {/* Cards grid — 2 columns on desktop, 1 on mobile */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
+        {/* Cards: 1 col mobile / 2 col desktop, 48px desktop gap */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-[30px] md:gap-12">
           {articles.slice(0, 2).map((article) => (
             <NewsCard key={article.id} article={article} />
           ))}

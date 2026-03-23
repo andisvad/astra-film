@@ -18,14 +18,17 @@ interface GallerySectionProps {
 }
 
 /**
- * GallerySection — Figma: Gallery / 19 / (node 153472:8105)
+ * GallerySection — Figma:
  *
- * Desktop: horizontal scroll, 304×304 square images, 32px gap
- * Left/right gradient fade overlays on edges.
- * Container: 64px padding, pt=20px, pb=64px, 36px section gap.
+ * Desktop (153472:8105 / Gallery / 19 /):
+ *   px=64, pt=20, pb=64, section gap=36
+ *   Horizontal scroll strip: 8× 304×304px squares, 32px gap
+ *   Clipped at container edges (overflow hidden on wrapper)
  *
- * Mobile: Gallery / 8 / (node 153472:7844)
- * 335px visible area, ~300×335 images, horizontal scroll.
+ * Mobile (153472:7844 / Gallery / 8 /):
+ *   px=20, pt=24, pb=30, gap=30
+ *   2 images visible at a time (~300×335px each), 24px gap
+ *   Scroll overflows to right edge
  */
 export function GallerySection({
   title = "Media",
@@ -36,35 +39,36 @@ export function GallerySection({
 }: GallerySectionProps) {
   return (
     <section className={cn("bg-white", className)}>
-      <Container className="pt-5 pb-16 flex flex-col gap-9">
+      {/* Section header — inside container */}
+      <Container className="pt-6 pb-0 md:pt-5">
         <SectionTitle title={title} linkText={linkText} linkHref={linkHref} />
       </Container>
 
-      {/* Horizontal scroll container — full width with left padding only */}
-      <div className="relative">
-        {/* Left fade */}
-        <div className="absolute left-0 top-0 bottom-0 w-8 md:w-16 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none" />
-        {/* Right fade */}
+      {/* Scroll strip — full bleed from left padding, clips right */}
+      <div className="relative mt-[30px] md:mt-9 pb-[30px] md:pb-16 overflow-hidden">
+        {/* Right fade overlay */}
         <div className="absolute right-0 top-0 bottom-0 w-8 md:w-16 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none" />
 
         <div
-          className="flex gap-6 md:gap-8 overflow-x-auto pb-16 px-5 md:px-16 scroll-smooth snap-x"
+          className="flex gap-6 md:gap-8 overflow-x-auto pl-5 md:pl-16 scroll-smooth"
           style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
         >
           {images.map((img) => (
             <div
               key={img.id}
-              className="relative shrink-0 w-[200px] h-[200px] md:w-[304px] md:h-[304px] snap-start overflow-hidden"
+              className="relative shrink-0 w-[calc(50vw-32px)] h-[calc(50vw-32px)] md:w-[304px] md:h-[304px] overflow-hidden"
             >
               <Image
                 src={img.src}
                 alt={img.alt}
                 fill
                 className="object-cover hover:scale-105 transition-transform duration-300"
-                sizes="304px"
+                sizes="(max-width: 768px) 50vw, 304px"
               />
             </div>
           ))}
+          {/* Trailing spacer so last image isn't flush to edge */}
+          <div className="shrink-0 w-5 md:w-16" aria-hidden />
         </div>
       </div>
     </section>

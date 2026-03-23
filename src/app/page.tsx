@@ -5,20 +5,26 @@ import { HeroSection, NewsBlogSection, GallerySection } from "@/components/secti
 import { MOCK_NEWS, MOCK_GALLERY } from "@/lib/api/mock-data";
 
 /**
- * Homepage — UI-HP-desktop-prefestival (1440×2795) / UI-HP-mobile-prefestival (375×3955)
+ * Homepage
  *
- * Figma structure:
- * 1. Navbar (sticky — handled by PageWrapper)
- * 2. Hero section — asymmetric card grid (AFF + AFJ + Volunteer)
- * 3. Blog / Știri section — 2-column news cards
- * 4. Gallery / Media section — horizontal scroll
- * 5. Footer (handled by PageWrapper)
+ * Figma frames:
+ *   Pre-festival desktop: node 153472:7958  (1440×2795)
+ *   Pre-festival mobile:  node 153472:7726  (375×3955)
+ *   Festival-live desktop: node 157229:43584 (1440×2795)
+ *   Festival-live mobile:  node 157229:43413 (375×3562)
+ *
+ * Toggle FESTIVAL_LIVE to switch between the two hero layouts.
+ * In production this should come from a CMS flag or env variable.
  */
+
+// Set to true during the festival (19–26 Oct 2025)
+const FESTIVAL_LIVE = false;
+
 export default function HomePage() {
   return (
     <PageWrapper brand="af">
-      {/* Hero — asymmetric card grid */}
-      <HeroSection />
+      {/* Hero — asymmetric card grid, two variants */}
+      <HeroSection variant={FESTIVAL_LIVE ? "festival-live" : "prefestival"} />
 
       {/* News / Știri — 2-column blog cards */}
       <NewsBlogSection
