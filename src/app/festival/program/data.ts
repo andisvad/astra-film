@@ -537,6 +537,8 @@ export interface SimpleEventEntry {
   eventKind: string;
   /** URL trailer/video (YouTube, Vimeo) din materials_links */
   videoUrl?: string;
+  /** People attached to the event from Eventival relations */
+  people: Array<{ id: number; name: string; relationship: string }>;
 }
 
 function mapEvEventToSimple(ev: EvEvent, kind: string): SimpleEventEntry {
@@ -566,6 +568,11 @@ function mapEvEventToSimple(ev: EvEvent, kind: string): SimpleEventEntry {
     tags:        ev.tags ?? [],
     eventKind:   kind,
     videoUrl:    extractVideoUrl(ev.materials_links),
+    people:      (ev.relations?.people ?? []).map(p => ({
+      id:           p.id,
+      name:         p.name,
+      relationship: p.relationship,
+    })),
   };
 }
 

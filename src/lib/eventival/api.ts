@@ -22,6 +22,7 @@ const TTL = {
   events:    300,
   venues:    3600,   // 1 oră
   sections:  3600,
+  team:      3600,   // 1 oră — jury/team changes infrequently
 } as const;
 
 /* ── Films ───────────────────────────────────────────────── */
@@ -197,22 +198,14 @@ export async function getFilmPackageById(id: number): Promise<EvFilmPackage | nu
   }
 }
 
-/** Fetch people (staff, jury, guests) from Eventival */
-export async function getPeople(params: {
-  contactType?: string;
-  maxResult?: number;
-} = {}): Promise<import("./types").EvPerson[]> {
-  const query: Record<string, string> = {};
-  if (params.maxResult) query.maxResult = String(params.maxResult);
-  if (params.contactType) query.contact_type = params.contactType;
-
+/** Fetch ALL people from Eventival (API ignores all filter params).
+ *  Cached for 1 hour — callers filter in-memory by group name. */
+async function getAllPeople(): Promise<import("./types").EvPerson[]> {
   try {
-    const data = await eventivalFetch<{ people?: import("./types").EvPerson[]; items?: import("./types").EvPerson[] } | import("./types").EvPerson[]>(
-      "people",
-      query,
-      { revalidate: TTL.sections }
-    );
-    // Eventival poate returna array direct sau { people: [] } sau { items: [] }
+    const data = await eventivalFetch<
+      { people?: import("./types").EvPerson[]; items?: import("./types").EvPerson[] }
+      | import("./types").EvPerson[]
+    >("people", {}, { revalidate: TTL.team });
     if (Array.isArray(data)) return data;
     if ("people" in data && Array.isArray(data.people)) return data.people;
     if ("items" in data && Array.isArray(data.items)) return data.items;
@@ -220,4 +213,39 @@ export async function getPeople(params: {
   } catch {
     return [];
   }
+}
+
+/** All jury members, grouped by section (subgroup name). */
+export async function getJuryMembers(): Promise<import("./types").EvPerson[]> {
+  const all = await getAllPeople();
+  return all.filter(p =>
+    p.groups?.some(g => g.group?.name === "Jury")
+  );
+}
+
+/** All festival team members. */
+export async function getTeamMembers(): Promise<import("./types").EvPerson[]> {
+  const all = await getAllPeople();
+  return all.filter(p =>
+    p.groups?.some(g => g.group?.name === "Festival team")
+  );
+}
+
+/** Fetch a single person by ID — lightweight call for event pages. */
+export async function getPersonById(id: number): Promise<import("./types").EvPerson | null> {
+  try {
+    return await eventivalFetch<import("./types").EvPerson>(
+      `people/${id}`,
+      {},
+      { revalidate: TTL.films }
+    );
+  } catch {
+    return null;
+  }
+}
+
+/** Fetch multiple people by ID in parallel. Skips nulls. */
+export async function getPeopleByIds(ids: number[]): Promise<import("./types").EvPerson[]> {
+  const results = await Promise.all(ids.map(id => getPersonById(id)));
+  return results.filter((p): p is import("./types").EvPerson => p !== null);
 }

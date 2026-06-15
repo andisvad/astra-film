@@ -422,24 +422,26 @@ export const DOCTALK_TYPE_ID = 3521;
 
 export interface EvPerson {
   id: number;
-  name: string;      // prenume
-  surname: string;   // nume de familie
-  emails: string[];
-  phones: string[];
-  /** Fotografie de profil */
+  eventival_specific_id: number;
+  first_name: string;
+  last_name: string;
   profile_photo?: string | null;
-  /** Bio în română */
   biography_local?: string | null;
   biography?: string | null;
-  /** Tip persoană (ex: "Jury", "Staff", "Guest") */
-  contact_type?: string;
-  contact_type_note?: string | null;
-  /** Funcție / titlu */
-  activity?: string | null;
-  /** Note interne (ex: departament, rol) */
-  note?: string | null;
-  /** Secțiunile la care e asociat (pentru juriu) */
-  sections?: Array<{ id: number; name: string }>;
   nationality?: EvCodeName | null;
-  company?: string | null;
+  country?: EvCodeName | null;
+  /** Professions (ex: [{id, name}]) */
+  professions_object?: Array<{ id: number; name: string }>;
+  /** Festival groups with subgroups — source of truth for role/section */
+  groups: Array<{
+    group: { id: number; name: string };
+    subgroup: { id: number; name: string };
+  }>;
+  tags: string[];
+  contacts: Array<{
+    company?: { id: number; name: string; role?: string | null };
+    emails?: Array<{ email: string }>;
+  }>;
+  custom_forms: Record<string, unknown>;
+  relations: { films: unknown[] };
 }
