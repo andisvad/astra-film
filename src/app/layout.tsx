@@ -1,7 +1,30 @@
 import type { Metadata, Viewport } from "next";
+import { Barlow, Barlow_Semi_Condensed, Roboto } from "next/font/google";
 import { NavigationProvider } from "@/context/NavigationContext";
 import { FestivalProvider } from "@/context/FestivalContext";
+import { PhaseSwitcher } from "@/components/ui";
 import "@/styles/globals.css";
+
+const barlow = Barlow({
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "600", "700"],
+  variable: "--font-barlow",
+  display: "swap",
+});
+
+const barlowSemiCondensed = Barlow_Semi_Condensed({
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "600", "700"],
+  variable: "--font-barlow-semi-condensed",
+  display: "swap",
+});
+
+const roboto = Roboto({
+  subsets: ["latin", "latin-ext"],
+  weight: ["400"],
+  variable: "--font-roboto",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: {
@@ -37,11 +60,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="ro">
-      <body className="min-h-screen bg-af-white text-af-dark antialiased">
-        <FestivalProvider phase="prefestival">
+    <html lang="ro" className={`${barlow.variable} ${barlowSemiCondensed.variable} ${roboto.variable}`}>
+      <body className="min-h-screen bg-af-white text-af-dark antialiased overflow-x-hidden">
+        <FestivalProvider>
           <NavigationProvider initialBrand="af" initialVariant="af-v0">
             {children}
+            <PhaseSwitcher />
           </NavigationProvider>
         </FestivalProvider>
       </body>

@@ -1,126 +1,189 @@
 "use client";
 
 import Link from "next/link";
-import { cn } from "@/lib/utils";
-import { LogoAFF, LogoAFJ } from "@/components/brand";
-import { MenuIcon } from "@/components/ui/icons";
+import { usePathname } from "next/navigation";
+import { LogoAF, LogoAFF, LogoAFJ } from "@/components/brand";
 import { useNavigation } from "@/context/NavigationContext";
-import type { Brand } from "@/lib/types";
-
-interface NavbarProps {
-  brand?: Brand;
-  navLinks?: Array<{ label: string; href: string }>;
-  className?: string;
-}
+import { MenuIcon, CloseIcon } from "@/components/ui/icons";
 
 /**
- * Navbar — Figma: UI-Navbar-AF-v0 (desktop 1440×82 / mobile 375×64)
+ * Navbar — Figma: UI-Navbar-AF-v0 (1440×82 desktop / 375×64 mobile)
  *
- * Full-width layout — color bands stretch edge to edge, no container constraint:
- * ┌─────────────────────────────────────────────┬──────────┬──────────┬──────────┐
- * │  Logo AF (dark, flex-1)                     │ AFF(red) │ AFJ(org) │ Burger   │
- * │  "ASTRA FILM" stacked white SVG + nav links │  116px   │  116px   │  82px    │
- * └─────────────────────────────────────────────┴──────────┴──────────┴──────────┘
+ * The active brand band expands to flex-1 and shows its nav links.
+ * All other bands collapse to their compact fixed widths.
  *
- * Mobile (375×64): Logo AF flex-1, AFF compact, AFJ compact, burger 64px
+ * ─ Home  (/) ──────────────────────────────────────────────
+ *   [AF dark — flex-1]  [AFF red 116px]  [AFJ org 116px]  [☰ 82px]
+ *
+ * ─ AFF section (/festival/**)  ───────────────────────────
+ *   [AF dark 82px]  [AFF red — flex-1 + nav links]  [AFJ org 116px]  [☰ 82px]
+ *
+ * ─ AFJ section (/junior/**)  ─────────────────────────────
+ *   [AF dark 82px]  [AFF red 116px]  [AFJ org — flex-1 + nav links]  [☰ 82px]
  */
-export function Navbar({ brand = "af", navLinks, className }: NavbarProps) {
-  const { toggleBurger } = useNavigation();
+export function Navbar({ className = "" }: { className?: string }) {
+  const pathname = usePathname();
+  const { isBurgerOpen, toggleBurger } = useNavigation();
 
-  const links = navLinks ?? [
-    { label: "Câștigători 2024", href: "/festival/awards" },
-    { label: "Edițiile trecute", href: "/festival/archive" },
-  ];
+  const isAff =
+    pathname.startsWith("/festival") ||
+    pathname.startsWith("/program") ||
+    pathname.startsWith("/sectiuni") ||
+    pathname.startsWith("/doctalks") ||
+    pathname.startsWith("/portret-de-autor") ||
+    pathname.startsWith("/concerte") ||
+    pathname.startsWith("/expozitii") ||
+    pathname.startsWith("/docschool") ||
+    pathname.startsWith("/film/") ||
+    pathname.startsWith("/competitie") ||
+    pathname.startsWith("/bilete");
+
+  const isAfj =
+    pathname.startsWith("/junior") ||
+    pathname.startsWith("/afj");
+
+  const isExpanded = isAff || isAfj;
 
   return (
     <nav
-      className={cn("w-full sticky top-0 z-50", className)}
+      className={`w-full sticky top-0 z-50 bg-white ${className}`}
       aria-label="Navigare principală"
     >
-      {/* Full-width flex row — NO max-width container, bands go edge to edge */}
-      <div className="flex items-stretch w-full">
+      <div className="flex items-stretch w-full h-[64px] md:h-[82px]">
 
-        {/* ── Logo AF — dark block, flex-1 ── */}
+        {/* ── AF dark block ── */}
         <Link
           href="/"
-          className="flex items-center flex-1 min-w-0 bg-af-dark
-            px-[14px] py-[10px] md:px-[19px] md:py-[15px]
-            h-[64px] md:h-[82px]"
           aria-label="Astra Film — Acasă"
+          className={`
+            bg-[#231f20] flex flex-col justify-center transition-all duration-300
+            ${isExpanded
+              ? "shrink-0 w-[10px] md:w-[82px] overflow-hidden items-center"
+              : "flex-1 min-w-0 items-start px-[14px] py-[10px] md:px-[19px] md:py-[15px]"}
+          `}
         >
-          {/* Stacked "ASTRA FILM" white logo — 78×52 desktop, 52×34 mobile */}
-          <img
-            src="/images/icons/Logo Astra Film.svg"
-            width={78}
-            height={52}
-            alt="Astra Film"
-            className="hidden md:block shrink-0"
-            draggable={false}
-          />
-          <img
-            src="/images/icons/Logo Astra Film.svg"
-            width={52}
-            height={34}
-            alt="Astra Film"
-            className="block md:hidden shrink-0"
-            draggable={false}
-          />
-
-          {/* Nav links — desktop only, right-aligned inside the dark band */}
-          {links.length > 0 && (
-            <div className="hidden lg:flex items-center gap-6 ml-auto pr-4">
-              {links.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="font-body text-[14px] font-semibold text-white
-                    whitespace-nowrap hover:opacity-80 transition-opacity"
-                >
-                  {link.label}
-                </Link>
-              ))}
-            </div>
+          {isExpanded ? (
+            /* Desktop only: small logo in 82px block; mobile: 10px strip, no logo */
+            <LogoAF size="default" className="hidden md:block" />
+          ) : (
+            /* Home state: compact on mobile, larger on desktop */
+            <>
+              <LogoAF size="default" className="block md:hidden" />
+              <LogoAF size="mobile" className="hidden md:block" />
+            </>
           )}
         </Link>
 
-        {/* ── Logo AFF — red block, fixed 116px desktop / auto mobile ── */}
-        <Link
-          href="/festival"
-          className="flex items-center justify-center shrink-0 bg-aff-red
-            w-auto md:w-[116px]
-            px-[10px] md:px-[20px] py-[26px]
-            h-[64px] md:h-[82px]"
-          aria-label="Astra Film Festival"
-        >
-          {/* Mobile: small logo | Desktop: full logo */}
-          <LogoAFF width={41} height={16} className="block md:hidden" />
-          <LogoAFF width={76} height={30} className="hidden md:block" />
-        </Link>
+        {/* ── AFF red block ── */}
+        {isAff ? (
+          /* Expanded: flex-1, logo + date descriptor + nav links */
+          <div className="bg-[#d22729] flex-1 min-w-0 flex items-center px-[14px] md:px-[20px] py-[26px] gap-4 md:gap-6">
+            {/* Logo + date — wrapped in Link so clicking navigates to AFF home */}
+            <Link
+              href="/festival"
+              aria-label="Astra Film Festival — Acasă"
+              className="flex items-center gap-4 md:gap-6 shrink-0 hover:opacity-90 transition-opacity"
+            >
+              <LogoAFF size="full" className="hidden md:block" />
+              <LogoAFF size="compact" className="block md:hidden" />
+              <div className="hidden md:flex flex-col text-[11px] leading-[1.3] text-black font-['Barlow_Semi_Condensed',sans-serif] font-bold whitespace-nowrap">
+                <span>32<sup>ND</sup> EDITION</span>
+                <span>19–26 OCT 2025</span>
+                <span>SIBIU</span>
+              </div>
+            </Link>
+            {/* Nav links — desktop only */}
+            <div className="hidden lg:flex flex-1 items-center justify-end gap-6">
+              <Link href="/festival/program" className="text-white text-[14px] font-semibold font-['Barlow',sans-serif] whitespace-nowrap hover:opacity-80 transition-opacity">
+                Program
+              </Link>
+              <Link href="/festival/program/competition" className="text-white text-[14px] font-semibold font-['Barlow',sans-serif] whitespace-nowrap hover:opacity-80 transition-opacity">
+                Competiție
+              </Link>
+              <Link href="/festival/program/thematic" className="text-white text-[14px] font-semibold font-['Barlow',sans-serif] whitespace-nowrap hover:opacity-80 transition-opacity">
+                Secțiuni tematice
+              </Link>
+              <Link
+                href="/festival/tickets"
+                className="flex items-center px-5 py-2 border-[1.5px] border-white text-white text-[14px] font-semibold font-['Barlow',sans-serif] whitespace-nowrap hover:bg-white/10 transition-colors"
+              >
+                Bilete
+              </Link>
+            </div>
+          </div>
+        ) : (
+          /* Compact — mobile: 40×16 logo + px-[10px] (≈60px total)
+                       desktop: 76×30 logo in w-[116px] block */
+          <Link
+            href="/festival"
+            aria-label="Astra Film Festival"
+            className="bg-[#d22729] shrink-0 flex items-center justify-center px-[10px] md:w-[116px] md:px-[20px] hover:bg-[#B52725] transition-colors"
+          >
+            <LogoAFF size="navbar" className="block md:hidden" />
+            <LogoAFF size="compact" className="hidden md:block" />
+          </Link>
+        )}
 
-        {/* ── Logo AFJ — orange block, fixed 116px desktop / auto mobile ── */}
-        <Link
-          href="/junior"
-          className="flex items-center justify-center shrink-0 bg-afj-orange
-            w-auto md:w-[116px]
-            px-[10px] md:px-[20px] py-[24px] md:py-[26px]
-            h-[64px] md:h-[82px]"
-          aria-label="Astra Film Junior"
-        >
-          <LogoAFJ width={40} height={16} className="block md:hidden" />
-          <LogoAFJ width={76} height={30} className="hidden md:block" />
-        </Link>
+        {/* ── AFJ orange block ── */}
+        {isAfj ? (
+          /* Expanded: flex-1, logo + date descriptor + nav links */
+          <div className="bg-[#ff9819] flex-1 min-w-0 flex items-center px-[14px] md:px-[20px] py-[26px] gap-4 md:gap-6">
+            {/* Logo + date — wrapped in Link so clicking navigates to AFJ home */}
+            <Link
+              href="/junior"
+              aria-label="Astra Film Junior — Acasă"
+              className="flex items-center gap-4 md:gap-6 shrink-0 hover:opacity-90 transition-opacity"
+            >
+              <LogoAFJ size="full" className="hidden md:block" />
+              <LogoAFJ size="compact" className="block md:hidden" />
+              <div className="hidden md:flex flex-col text-[11px] leading-[1.3] text-black font-['Barlow_Semi_Condensed',sans-serif] font-bold whitespace-nowrap">
+                <span>EDIȚIA 15</span>
+                <span>21–25 OCT 2025</span>
+                <span>SIBIU</span>
+              </div>
+            </Link>
+            <div className="hidden lg:flex flex-1 items-center justify-end gap-6">
+              <Link href="/junior" className="text-white text-[14px] font-semibold font-['Barlow',sans-serif] whitespace-nowrap hover:opacity-80 transition-opacity">
+                Program
+              </Link>
+              <Link href="/junior" className="text-white text-[14px] font-semibold font-['Barlow',sans-serif] whitespace-nowrap hover:opacity-80 transition-opacity">
+                Filme
+              </Link>
+              <Link href="/junior" className="text-white text-[14px] font-semibold font-['Barlow',sans-serif] whitespace-nowrap hover:opacity-80 transition-opacity">
+                Ateliere
+              </Link>
+              <Link href="/junior" className="text-white text-[14px] font-semibold font-['Barlow',sans-serif] whitespace-nowrap hover:opacity-80 transition-opacity">
+                Benzi desenate
+              </Link>
+              <Link
+                href="/junior"
+                className="flex items-center px-5 py-2 border-[1.5px] border-white text-white text-[14px] font-semibold font-['Barlow',sans-serif] whitespace-nowrap hover:bg-white/10 transition-colors"
+              >
+                Bilete
+              </Link>
+            </div>
+          </div>
+        ) : (
+          /* Compact — mobile: 40×16 logo + px-[10px] (≈60px total)
+                       desktop: 76×30 logo in w-[116px] block */
+          <Link
+            href="/junior"
+            aria-label="Astra Film Junior"
+            className="bg-[#ff9819] shrink-0 flex items-center justify-center px-[10px] md:w-[116px] md:px-[20px] hover:bg-[#ED8A00] transition-colors"
+          >
+            <LogoAFJ size="navbar" className="block md:hidden" />
+            <LogoAFJ size="compact" className="hidden md:block" />
+          </Link>
+        )}
 
-        {/* ── Burger menu ── */}
+        {/* ── Burger ── */}
         <button
           onClick={toggleBurger}
-          className="flex items-center justify-center shrink-0 cursor-pointer
-            bg-white
-            w-[64px] h-[64px] md:w-[82px] md:h-[82px]
-            hover:bg-af-light-gray transition-colors"
-          aria-label="Deschide meniul"
-          aria-expanded={false}
+          aria-label={isBurgerOpen ? "Închide meniul" : "Deschide meniul"}
+          aria-expanded={isBurgerOpen}
+          className="shrink-0 w-[64px] md:w-[82px] flex items-center justify-center hover:bg-gray-50 transition-colors cursor-pointer"
         >
-          <MenuIcon className="text-af-dark" />
+          {isBurgerOpen ? <CloseIcon /> : <MenuIcon />}
         </button>
       </div>
     </nav>

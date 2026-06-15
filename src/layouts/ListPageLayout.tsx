@@ -22,6 +22,10 @@ interface ListPageLayoutProps {
   perPage?: number;
   /** Children rendered between breadcrumbs and grid */
   children?: React.ReactNode;
+  /** Optional hero/header section rendered before breadcrumbs */
+  headerSlot?: React.ReactNode;
+  /** Whether to show breadcrumbs (default: true) */
+  showBreadcrumbs?: boolean;
 }
 
 /**
@@ -41,6 +45,8 @@ export function ListPageLayout({
   basePath = "/festival/film",
   perPage = 12,
   children,
+  headerSlot,
+  showBreadcrumbs = true,
 }: ListPageLayoutProps) {
   return (
     <PageWrapper
@@ -51,7 +57,10 @@ export function ListPageLayout({
         { label: "Bilete", href: "/festival/tickets" },
       ]}
     >
-      <Breadcrumbs items={breadcrumbs} />
+      {/* Optional full-bleed hero/header rendered before breadcrumbs */}
+      {headerSlot}
+
+      {showBreadcrumbs && <Breadcrumbs items={breadcrumbs} />}
 
       {/* Optional content slot (program nav tabs, filters, etc.) */}
       {children}

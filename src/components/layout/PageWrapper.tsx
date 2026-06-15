@@ -3,6 +3,7 @@
 import { cn } from "@/lib/utils";
 import { Navbar, BurgerMenu } from "@/components/navigation";
 import { Footer } from "@/components/sections";
+import { useLayoutShell } from "@/context/LayoutShellContext";
 import type { Brand } from "@/lib/types";
 
 interface PageWrapperProps {
@@ -38,6 +39,15 @@ export function PageWrapper({
   brand = "af",
   navLinks,
 }: PageWrapperProps) {
+  const { hasShell } = useLayoutShell();
+
+  // When a parent layout (e.g. festival/layout.tsx) already renders the
+  // Navbar + Footer shell, PageWrapper acts as a bare passthrough so the
+  // shell is never duplicated.
+  if (hasShell) {
+    return <div className={cn("flex-1", className)}>{children}</div>;
+  }
+
   const showNavbar = navbar !== null;
   const showFooter = footer !== null;
 
@@ -48,7 +58,7 @@ export function PageWrapper({
         navbar !== undefined ? (
           <header className="sticky top-0 z-50">{navbar}</header>
         ) : (
-          <Navbar brand={brand} navLinks={navLinks} />
+          <Navbar />
         )
       )}
 

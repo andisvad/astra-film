@@ -1,12 +1,21 @@
 import Image from "next/image";
-import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { Container } from "@/components/layout";
+import { FilmBadges } from "@/components/ui/FilmBadges";
+import { DocTalkBannerCard } from "./DocTalkBannerCard";
 import type { Film } from "@/lib/types";
 
 interface MovieTitleSectionProps {
   film: Film;
   className?: string;
+  associatedDocTalk?: {
+    slug: string;
+    title: string;
+    date: string;
+    time: string;
+    venue: string;
+    posterUrl?: string;
+  };
 }
 
 /**
@@ -21,27 +30,27 @@ interface MovieTitleSectionProps {
  *
  * Mobile: stacked — poster full-width, then text below
  */
-export function MovieTitleSection({ film, className }: MovieTitleSectionProps) {
+export function MovieTitleSection({ film, className, associatedDocTalk }: MovieTitleSectionProps) {
   return (
     <section className={cn("bg-white", className)}>
-      <Container className="pt-5 pb-16 flex flex-col md:flex-row gap-10 md:gap-20 items-start">
-        {/* Poster — 480×640 desktop, full-width mobile */}
-        <div className="relative w-full md:w-[480px] shrink-0 aspect-[3/4] overflow-hidden bg-af-light-gray">
+      <Container className="pt-5 pb-16 flex flex-col lg:flex-row gap-10 lg:gap-20 items-start">
+        {/* Poster — 480×640 desktop, full-width mobile/tablet */}
+        <div className="relative w-full lg:w-[480px] shrink-0 aspect-[3/4] overflow-hidden bg-af-light-gray">
           <Image
             src={film.posterUrl}
             alt={film.title}
             fill
             className="object-cover"
-            sizes="(max-width: 768px) 100vw, 480px"
+            sizes="(max-width: 1024px) 100vw, 480px"
             priority
           />
         </div>
 
         {/* Content */}
-        <div className="flex flex-col gap-8 flex-1">
+        <div className="flex flex-col gap-8 flex-1 min-w-0">
           {/* Title block */}
           <div className="flex flex-col gap-6">
-            <h1 className="font-heading font-bold text-[36px] md:text-[60px] leading-[1.2] text-af-dark">
+            <h1 className="font-heading font-bold text-[36px] lg:text-[60px] leading-[1.2] text-af-dark">
               {film.title}
             </h1>
 
@@ -50,28 +59,20 @@ export function MovieTitleSection({ film, className }: MovieTitleSectionProps) {
               {film.director} / {film.country} / {film.year} / {film.duration} min
             </p>
 
-            {/* Synopsis */}
-            <p className="text-body-lg text-af-dark max-w-[752px]">
-              {film.synopsis}
-            </p>
+            {/* Synopsis scurt (teaser) */}
+            {(film.synopsisShort || film.synopsis) && (
+              <p className="text-body-lg text-af-dark max-w-[752px]">
+                {film.synopsisShort || film.synopsis}
+              </p>
+            )}
           </div>
 
-          {/* Section tags */}
-          {film.tags.length > 0 && (
-            <div className="flex flex-wrap gap-[14px]">
-              {film.tags.map((tag, i) => (
-                <Link
-                  key={tag}
-                  href={`/festival/program/thematic/${tag.toLowerCase().replace(/\s+/g, "-")}`}
-                  className={cn(
-                    "inline-flex items-center justify-center h-[28px] px-6 py-3 text-[14px] font-body font-semibold text-white whitespace-nowrap overflow-hidden hover:opacity-90 transition-opacity",
-                    i % 2 === 0 ? "bg-aff-red" : "bg-afj-orange"
-                  )}
-                >
-                  {tag}
-                </Link>
-              ))}
-            </div>
+          {/* Section + award badges — only relevant categories */}
+          <FilmBadges film={film} />
+
+          {/* "Parte din DocTalk" — afișat sub taguri, exact ca în Figma */}
+          {associatedDocTalk && (
+            <DocTalkBannerCard {...associatedDocTalk} />
           )}
         </div>
       </Container>

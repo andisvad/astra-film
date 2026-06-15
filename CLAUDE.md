@@ -1,5 +1,7 @@
 # CLAUDE.md — Astra Film Festival 2025
 
+> **Design System Rules** — see [`DESIGN_SYSTEM.md`](./DESIGN_SYSTEM.md) for the full token/component/styling reference used when translating Figma designs to code.
+
 ## Project Overview
 
 This is the **Astra Film Festival 2025** website — a large-scale Next.js application covering ~96 screens across 5 Figma pages. The design source of truth is a Figma file:

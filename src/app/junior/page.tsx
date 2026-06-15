@@ -23,13 +23,7 @@ import { MOCK_NEWS, MOCK_GALLERY, MOCK_FILMS } from "@/lib/api/mock-data";
  */
 export default function JuniorPage() {
   return (
-    <PageWrapper
-      brand="afj"
-      navLinks={[
-        { label: "Program", href: "/junior/program/calendar" },
-        { label: "Bilete", href: "/junior/tickets" },
-      ]}
-    >
+    <PageWrapper>
       {/* ═══ Hero ═══ */}
       <section className="bg-white">
         <Container className="py-8 md:py-16">
@@ -40,8 +34,8 @@ export default function JuniorPage() {
               className="group bg-afj-orange flex flex-col overflow-hidden"
             >
               <div className="flex flex-col gap-6 p-6 md:p-12 justify-center">
-                <LogoAFJ width={188} height={74} className="hidden md:block" />
-                <LogoAFJ width={120} height={47} className="block md:hidden" />
+                <LogoAFJ size="hero" className="hidden md:block" />
+                <LogoAFJ size="hero" className="block md:hidden w-[120px]" />
                 <div className="flex flex-col gap-6">
                   <p className="text-h1 text-af-dark">21-25 OCT 2025</p>
                   <div className="text-body text-white">

@@ -15,6 +15,8 @@ export const ROUTES = {
     exhibitions: "/festival/program/exhibitions",
     concerts: "/festival/program/concerts",
     doctalks: "/festival/program/doctalks",
+    docschool: "/festival/program/docschool",
+    docshort: "/festival/program/docshort",
     portraits: "/festival/program/portraits",
     film: (slug: string) => `/festival/film/${slug}`,
     event: (slug: string) => `/festival/event/${slug}`,
@@ -50,6 +52,13 @@ export const ROUTES = {
     cart: "/tickets/cart",
   },
 } as const;
+
+/**
+ * AF Online — UScreen streaming platform URL.
+ * Films in section AFF_ONLINE (id: 24110) link here.
+ * Update this to the per-film URL pattern when UScreen provides one.
+ */
+export const AFF_ONLINE_URL = "https://astrafilm.uscreen.tv" as const;
 
 /** Layout dimensions (px) matching Figma exactly */
 export const LAYOUT = {

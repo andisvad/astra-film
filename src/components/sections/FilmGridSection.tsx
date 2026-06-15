@@ -4,21 +4,30 @@ import { cn } from "@/lib/utils";
 import { FilmCard } from "@/components/cards";
 import { Pagination } from "@/components/navigation";
 import { Container } from "@/components/layout";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 interface FilmItem {
   slug: string;
   title: string;
   subtitle?: string;
   posterUrl: string;
+  /** Full link override — see FilmCard `href` prop */
+  href?: string;
+  /** Eventival section data — used by FilmBadges */
+  filmSections?: Array<{ id: number; name: string; color: string; slug: string }>;
+  /** Film tags — used by FilmBadges */
+  tags?: string[];
 }
 
 interface FilmGridSectionProps {
-  title: string;
+  /** Section heading. Omit or pass empty string to hide the title row. */
+  title?: string;
   films: FilmItem[];
   filmsPerPage?: number;
   className?: string;
   basePath?: string;
+  /** Show section/award badges on each card. Off by default — only enable on programme/event pages. */
+  showBadges?: boolean;
 }
 
 /**
@@ -35,22 +44,31 @@ export function FilmGridSection({
   filmsPerPage = 12,
   className,
   basePath = "/festival/film",
+  showBadges = false,
 }: FilmGridSectionProps) {
   const [currentPage, setCurrentPage] = useState(1);
+
+  // Reset to page 1 whenever the films array changes (e.g. after tab filter)
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [films]);
+
   const totalPages = Math.ceil(films.length / filmsPerPage);
   const startIndex = (currentPage - 1) * filmsPerPage;
   const visibleFilms = films.slice(startIndex, startIndex + filmsPerPage);
 
   return (
     <section className={cn("bg-white", className)}>
-      <Container className="pt-5 pb-16 flex flex-col gap-10">
-        {/* Title */}
-        <h2 className="font-heading font-bold text-[40px] md:text-[70px] leading-[1.2] text-af-dark">
-          {title}
-        </h2>
+      <Container className="pt-6 md:pt-[34px] pb-16 flex flex-col gap-8 md:gap-10">
+        {/* Title — hidden when not provided */}
+        {title && (
+          <h2 className="font-heading font-bold text-[40px] md:text-[70px] leading-[1.2] text-af-dark">
+            {title}
+          </h2>
+        )}
 
-        {/* Film grid — 4 columns desktop, 2 mobile */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
+        {/* Film grid — 2 mobile / 3 tablet / 4 desktop */}
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 md:gap-[36px]">
           {visibleFilms.map((film) => (
             <FilmCard
               key={film.slug}
@@ -59,6 +77,10 @@ export function FilmGridSection({
               subtitle={film.subtitle}
               posterUrl={film.posterUrl}
               basePath={basePath}
+              href={film.href}
+              filmSections={film.filmSections}
+              tags={film.tags}
+              showBadges={showBadges}
             />
           ))}
         </div>

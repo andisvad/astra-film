@@ -7,12 +7,15 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "explore:eventival": "npx tsx scripts/explore-eventival.ts"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "fuse.js": "^7.4.2",
+    "material-symbols": "^0.44.12",
     "next": "^16.2.0",
     "react": "^19.2.4",
     "react-dom": "^19.2.4"
@@ -21,8 +24,10 @@
     "@tailwindcss/postcss": "^4.2.2",
     "@types/node": "^25.5.0",
     "@types/react": "^19.2.14",
+    "dotenv": "^16.6.1",
     "postcss": "^8.5.8",
     "tailwindcss": "^4.2.2",
+    "tsx": "^4.22.3",
     "typescript": "^5.9.3"
   }
 }

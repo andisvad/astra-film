@@ -3,6 +3,7 @@
 import { PageWrapper } from "@/components/layout";
 import { HeroSection, NewsBlogSection, GallerySection } from "@/components/sections";
 import { MOCK_NEWS, MOCK_GALLERY } from "@/lib/api/mock-data";
+import { useFestival } from "@/context/FestivalContext";
 
 /**
  * Homepage
@@ -13,18 +14,16 @@ import { MOCK_NEWS, MOCK_GALLERY } from "@/lib/api/mock-data";
  *   Festival-live desktop: node 157229:43584 (1440×2795)
  *   Festival-live mobile:  node 157229:43413 (375×3562)
  *
- * Toggle FESTIVAL_LIVE to switch between the two hero layouts.
- * In production this should come from a CMS flag or env variable.
+ * Phase is controlled globally via FestivalContext (toggle with the
+ * floating PhaseSwitcher in the bottom-right corner).
  */
 
-// Set to true during the festival (19–26 Oct 2025)
-const FESTIVAL_LIVE = false;
-
 export default function HomePage() {
+  const { phase } = useFestival();
   return (
     <PageWrapper brand="af">
       {/* Hero — asymmetric card grid, two variants */}
-      <HeroSection variant={FESTIVAL_LIVE ? "festival-live" : "prefestival"} />
+      <HeroSection variant={phase === "live" ? "festival-live" : "prefestival"} />
 
       {/* News / Știri — 2-column blog cards */}
       <NewsBlogSection

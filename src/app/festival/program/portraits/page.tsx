@@ -1,21 +1,11 @@
-"use client";
+/**
+ * Portret de autor — redirect
+ * Secțiunea "Portret de autor" nu există în ediția AFF 2025.
+ * Redirectăm spre programul general până la confirmare.
+ */
 
-import { ListPageLayout } from "@/layouts/ListPageLayout";
-import { MOCK_FILMS } from "@/lib/api/mock-data";
+import { redirect } from "next/navigation";
 
 export default function PortraitsPage() {
-  return (
-    <ListPageLayout
-      title="Portret de autor"
-      breadcrumbs={[
-        { label: "Acasa", href: "/" },
-        { label: "Festival", href: "/festival" },
-        { label: "Program", href: "/festival/program" },
-        { label: "Portret de autor" },
-      ]}
-      items={MOCK_FILMS.slice(0, 4)}
-      basePath="/festival/film"
-      perPage={4}
-    />
-  );
+  redirect("/festival/program");
 }

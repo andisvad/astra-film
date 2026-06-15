@@ -1,18 +1,36 @@
-import Link from "next/link";
-import { cn } from "@/lib/utils";
-import { Button, Input, Divider } from "@/components/ui";
-import {
-  ArrowRightIcon,
-  FacebookIcon,
-  InstagramIcon,
-  TikTokIcon,
-  YouTubeIcon,
-} from "@/components/ui/icons";
-import { LogoAF } from "@/components/brand";
-import { ROUTES, SOCIAL_LINKS } from "@/lib/constants";
+"use client";
 
-interface FooterProps {
-  className?: string;
+import Link from "next/link";
+import { useState } from "react";
+import { cn } from "@/lib/utils";
+import { Divider, ArrowRightIcon } from "@/components/ui";
+import { FacebookIcon, InstagramIcon, TikTokIcon, YouTubeIcon } from "@/components/ui/icons";
+import { ROUTES, SOCIAL_LINKS } from "@/lib/constants";
+import svgPaths from "@/lib/svg-paths/svg-hero-footer";
+
+/** Footer AFF logo — horizontal red wordmark (177×30 mobile, 235×40 desktop) */
+function FooterLogo({ className = "" }: { className?: string }) {
+  return (
+    <div className={`h-[30px] w-[177px] lg:h-[40px] lg:w-[235px] relative overflow-clip ${className}`}>
+      <div className="absolute inset-[0_43.52%_0_0]">
+        <svg className="absolute block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 132.724 40">
+          <path d={svgPaths.p1e398600} fill="#D22729" />
+          <path d={svgPaths.p1f4e4280} fill="#D22729" />
+          <path d={svgPaths.p36724c00} fill="#D22729" />
+          <path d={svgPaths.p2eb2d0f0} fill="#D22729" />
+          <path d={svgPaths.pf71580} fill="#D22729" />
+        </svg>
+      </div>
+      <div className="absolute inset-[1.12%_0_1.11%_62.38%]">
+        <svg className="absolute block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 88.3981 39.1114">
+          <path d={svgPaths.p16da9880} fill="#D22729" />
+          <path d={svgPaths.p272600} fill="#D22729" />
+          <path d={svgPaths.p171440} fill="#D22729" />
+          <path d={svgPaths.p336ac300} fill="#D22729" />
+        </svg>
+      </div>
+    </div>
+  );
 }
 
 /** Footer link data */
@@ -40,222 +58,125 @@ const LEGAL_LINKS = [
 ];
 
 /**
- * Footer — Figma: Footer/3 (desktop node 153688:8640, mobile node 153472:8717)
+ * Footer — Figma: Footer/3 (desktop 1440×777 / mobile 375×1458)
  *
- * Desktop layout (1440×777):
- *   Row 1: [Newsletter (gray, flex-1)] [Donation (red, 388px)]
- *   Row 2: [Logo + address + social (745px)] [Links col 1 (flex)] [Links col 2 (flex)]
- *   Row 3: [Divider] [Copyright — left] [Legal links — right]
- *
- * Mobile layout (375×1458):
- *   Stacked: Newsletter → Donation → Logo+address+social → Links → Legal
+ * Row 1: [Newsletter — gray, flex-1] [Donation — red, 388px]
+ * Row 2: [Logo + address + social — 745px] [Links col 1] [Links col 2]
+ * Row 3: [Divider] [Copyright] [Legal links]
  */
-export function Footer({ className }: FooterProps) {
+export function Footer({ className }: { className?: string }) {
+  const [email, setEmail] = useState("");
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    // TODO: wire up newsletter API
+    console.log("Newsletter signup:", email);
+  };
+
   return (
     <footer className={cn("bg-white w-full", className)}>
-      {/* ══════════════════════════════════════════════════
-         ROW 1: Newsletter + Donation
-         Desktop: side-by-side | Mobile: stacked
-         ══════════════════════════════════════════════════ */}
-      <div className="flex flex-col md:flex-row w-full max-w-[1440px] mx-auto">
-        {/* Newsletter section — gray bg */}
-        <div className="flex-1 bg-af-light-gray p-[30px] md:p-16">
-          <div className="flex flex-col gap-[10px]">
-            {/* Heading */}
-            <div className="flex flex-col gap-[10px] mb-0">
-              <h2 className="font-heading font-bold text-[36px] md:text-[40px] leading-[1.2] text-af-dark">
+
+      {/* ══ Row 1: Newsletter + Donation ══ */}
+      <div className="flex flex-col lg:flex-row w-full">
+
+        {/* Newsletter — gray bg */}
+        <div className="bg-[#f4f2f2] flex-1 p-8 lg:p-16">
+          <div className="max-w-[688px] flex flex-col gap-[10px]">
+            <div className="flex flex-col gap-[10px]">
+              <h2 className="font-['Barlow_Semi_Condensed',sans-serif] font-bold text-[36px] lg:text-[40px] leading-[1.2] text-[#231f20]">
                 Abonează-te la newsletter
               </h2>
-              <p className="text-body md:text-body-lg text-af-dark max-w-[465px]">
+              <p className="font-['Barlow',sans-serif] font-normal text-[16px] lg:text-[18px] leading-[1.5] text-[#231f20]">
                 Anunțuri de program, invitați, premiere, tot ce contează — direct în inbox.
               </p>
             </div>
-
-            {/* Form row */}
-            <div className="flex flex-col md:flex-row gap-3 md:gap-[26px] items-start md:items-center mt-2">
-              {/* Email input — desktop: 60px, mobile: 48px */}
-              <div className="flex items-center bg-white w-full md:flex-1 h-[48px] md:h-[60px] px-3 md:px-5 py-2 md:py-3">
+            <form onSubmit={handleSubmit} className="flex flex-col lg:flex-row gap-4 lg:gap-[26px] items-start lg:items-center mt-2">
+              <div className="bg-white flex-1 h-[48px] lg:h-[60px] w-full flex items-center px-[12px] py-[8px] lg:px-[20px] lg:py-[12px]">
                 <input
                   type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
                   placeholder="Introdu adresa de email"
-                  className="flex-1 font-body text-[16px] leading-[1.5] text-af-dark placeholder:text-af-text-muted bg-transparent outline-none min-w-0"
+                  className="flex-1 font-['Barlow',sans-serif] text-[16px] leading-[1.5] text-[#231f20] placeholder:text-[rgba(0,0,0,0.6)] outline-none bg-transparent"
                 />
-                <ArrowRightIcon className="text-af-dark ml-3 shrink-0" />
+                <ArrowRightIcon className="shrink-0" />
               </div>
-
-              {/* Privacy notice */}
-              <p className="text-caption text-af-dark shrink-0 max-w-[149px]">
+              <p className="font-['Barlow',sans-serif] text-[12px] leading-[1.5] text-[#231f20] shrink-0 lg:max-w-[149px]">
                 Prin înscrierea la newsletter, ești de acord cu{" "}
-                <Link href="/privacy" className="underline">
+                <Link href="/privacy" className="underline hover:text-[#d22729] transition-colors">
                   Politica de Confidențialitate
                 </Link>
               </p>
-            </div>
+            </form>
           </div>
         </div>
 
-        {/* Donation card — red bg */}
-        <div className="bg-aff-red p-[30px] md:p-16 md:w-[388px] md:shrink-0">
-          <div className="flex flex-col gap-5 md:gap-5">
-            <div className="flex flex-col gap-[10px] md:gap-[10px]">
-              <h2 className="font-heading font-bold text-[36px] md:text-[40px] leading-[1.2] text-white">
-                Fă o donație
-              </h2>
-              <p className="text-body md:text-body-lg text-white">
-                Mic gest. Mare impact. Ca într-un documentar bun.
-              </p>
-            </div>
-            <div className="flex gap-4 items-start">
-              <Button
-                variant="outline"
-                className="text-white border-white hover:bg-white/10"
-                href="/donate"
-              >
-                Donează
-              </Button>
-              <Button
-                variant="text"
-                className="text-white"
-                href={ROUTES.festival.contact}
-              >
-                Contactează-ne
-              </Button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* ══════════════════════════════════════════════════
-         ROW 2: Logo/Address/Social + Link Columns
-         Desktop: horizontal, 64px gap | Mobile: stacked, 48px gap
-         ══════════════════════════════════════════════════ */}
-      <div className="max-w-[1440px] mx-auto px-5 md:px-16 py-[34px] md:py-0 md:pt-10">
-        <div className="flex flex-col lg:flex-row gap-[48px] lg:gap-16">
-          {/* Left: Logo + address + social */}
-          <div className="flex flex-col gap-5 md:gap-8 lg:w-[745px] shrink-0">
-            {/* Astra Film logo — 177px mobile, 235px desktop */}
-            <div className="overflow-clip">
-              <LogoAF
-                width={177}
-                height={30}
-                className="block md:hidden text-af-dark"
-              />
-              <LogoAF
-                width={235}
-                height={40}
-                className="hidden md:block text-af-dark"
-              />
-            </div>
-
-            {/* Address */}
-            <div className="flex flex-col gap-1">
-              <p className="text-small text-af-dark">Adresă:</p>
-              <p className="font-body text-[14px] text-af-dark">
-                11 Piața Mică, Sibiu, Romania
-              </p>
-            </div>
-
-            {/* Social links */}
-            <div className="flex gap-3 md:gap-[22px]">
-              <a
-                href={SOCIAL_LINKS.facebook}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-af-dark hover:opacity-70 transition-opacity"
-                aria-label="Facebook"
-              >
-                <FacebookIcon />
-              </a>
-              <a
-                href={SOCIAL_LINKS.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-af-dark hover:opacity-70 transition-opacity"
-                aria-label="Instagram"
-              >
-                <InstagramIcon />
-              </a>
-              <a
-                href={SOCIAL_LINKS.tiktok}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-af-dark hover:opacity-70 transition-opacity"
-                aria-label="TikTok"
-              >
-                <TikTokIcon />
-              </a>
-              <a
-                href={SOCIAL_LINKS.youtube}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-af-dark hover:opacity-70 transition-opacity"
-                aria-label="YouTube"
-              >
-                <YouTubeIcon />
-              </a>
-            </div>
-          </div>
-
-          {/* Right: Link columns — desktop: side-by-side, mobile: stacked with 40px gap */}
-          <div className="flex flex-col md:flex-row flex-1 gap-10 md:gap-6">
-            {/* Column 1 */}
-            <div className="flex-1">
-              <ul>
-                {LINKS_COL_1.map((link) => (
-                  <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      className="block py-2 text-small text-af-dark hover:text-aff-red transition-colors"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Column 2 */}
-            <div className="flex-1">
-              <ul>
-                {LINKS_COL_2.map((link) => (
-                  <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      className="block py-2 text-small text-af-dark hover:text-aff-red transition-colors"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* ══════════════════════════════════════════════════
-         ROW 3: Credits — divider + copyright + legal links
-         Desktop: horizontal, between | Mobile: stacked
-         ══════════════════════════════════════════════════ */}
-      <div className="max-w-[1440px] mx-auto px-5 md:px-16 pb-4 md:pb-20">
-        <div className="flex flex-col gap-6 md:gap-8">
-          <Divider />
-
-          {/* Desktop: row, Mobile: column (reversed order) */}
-          <div className="flex flex-col-reverse md:flex-row md:items-start md:justify-between gap-8 md:gap-0 text-[14px] leading-[1.5]">
-            {/* Copyright */}
-            <p className="font-body text-af-dark">
-              © 2025 Astra Film Festival. All rights reserved.
+        {/* Donation — red bg */}
+        <div className="bg-[#d22729] w-full lg:w-[388px] shrink-0 p-8 lg:p-16 flex flex-col gap-5">
+          <div className="flex flex-col gap-[10px]">
+            <h2 className="font-['Barlow_Semi_Condensed',sans-serif] font-bold text-[36px] lg:text-[40px] leading-[1.2] text-white">
+              Fă o donație
+            </h2>
+            <p className="font-['Barlow',sans-serif] font-normal text-[16px] lg:text-[18px] leading-[1.5] text-white">
+              Mic gest. Mare impact. Ca într-un documentar bun.
             </p>
+          </div>
+          <div className="flex gap-4 items-start">
+            <Link
+              href="/donate"
+              className="flex items-center justify-center px-[30px] py-3 h-[54px] border-[1.5px] border-white text-white font-['Barlow',sans-serif] font-semibold text-[16px] leading-[1.5] whitespace-nowrap hover:bg-white/10 transition-colors"
+            >
+              Donează
+            </Link>
+            <Link
+              href={ROUTES.festival.contact}
+              className="flex items-center justify-center px-6 py-3 h-[54px] text-white font-['Barlow',sans-serif] font-semibold text-[16px] leading-[1.5] underline whitespace-nowrap hover:bg-white/10 transition-colors"
+            >
+              Contactează-ne
+            </Link>
+          </div>
+        </div>
+      </div>
 
-            {/* Legal links */}
-            <div className="flex flex-col md:flex-row gap-4 md:gap-6">
-              {LEGAL_LINKS.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="text-meta text-af-dark underline hover:opacity-70 transition-opacity"
-                >
+      {/* ══ Row 2: Logo / Address / Social + Link columns ══ */}
+      <div className="px-5 lg:px-16 py-[34px] lg:py-16">
+        <div className="flex flex-col lg:flex-row gap-12 lg:gap-16">
+
+          {/* Left: Logo + address + social */}
+          <div className="flex flex-col gap-8 w-full lg:w-[745px] shrink-0">
+            <FooterLogo />
+            <div className="flex flex-col gap-1">
+              <p className="font-['Barlow',sans-serif] font-semibold text-[14px] leading-[1.5] text-[#231f20]">Adresă:</p>
+              <p className="font-['Barlow',sans-serif] font-normal text-[14px] leading-[1.5] text-[#231f20]">11 Piața Mică, Sibiu, Romania</p>
+            </div>
+            <div className="flex gap-[12px] lg:gap-[22px] items-center">
+              <a href={SOCIAL_LINKS.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="hover:opacity-70 transition-opacity">
+                <FacebookIcon size={20} />
+              </a>
+              <a href={SOCIAL_LINKS.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="hover:opacity-70 transition-opacity">
+                <InstagramIcon size={20} />
+              </a>
+              <a href={SOCIAL_LINKS.tiktok} target="_blank" rel="noopener noreferrer" aria-label="TikTok" className="hover:opacity-70 transition-opacity">
+                <TikTokIcon size={20} />
+              </a>
+              <a href={SOCIAL_LINKS.youtube} target="_blank" rel="noopener noreferrer" aria-label="YouTube" className="hover:opacity-70 transition-opacity">
+                <YouTubeIcon size={20} />
+              </a>
+            </div>
+          </div>
+
+          {/* Right: Link columns */}
+          <div className="flex flex-col sm:flex-row flex-1 gap-8 sm:gap-6">
+            <div className="flex-1 flex flex-col">
+              {LINKS_COL_1.map((link) => (
+                <Link key={link.href} href={link.href} className="py-2 font-['Barlow',sans-serif] font-semibold text-[14px] leading-[1.5] text-[#231f20] hover:opacity-70 transition-opacity">
+                  {link.label}
+                </Link>
+              ))}
+            </div>
+            <div className="flex-1 flex flex-col">
+              {LINKS_COL_2.map((link) => (
+                <Link key={link.href} href={link.href} className="py-2 font-['Barlow',sans-serif] font-semibold text-[14px] leading-[1.5] text-[#231f20] hover:opacity-70 transition-opacity">
                   {link.label}
                 </Link>
               ))}
@@ -263,6 +184,24 @@ export function Footer({ className }: FooterProps) {
           </div>
         </div>
       </div>
+
+      {/* ══ Row 3: Credits ══ */}
+      <div className="px-5 lg:px-16 pb-4 lg:pb-20">
+        <Divider />
+        <div className="mt-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+          <p className="font-['Barlow',sans-serif] font-normal text-[14px] leading-[1.5] text-[#231f20] whitespace-nowrap">
+            © 2025 Astra Film Festival. All rights reserved.
+          </p>
+          <div className="flex flex-wrap gap-6">
+            {LEGAL_LINKS.map((link) => (
+              <Link key={link.href} href={link.href} className="font-['Roboto',sans-serif] font-normal text-[14px] leading-[1.5] text-[#231f20] underline hover:opacity-70 transition-opacity">
+                {link.label}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </div>
+
     </footer>
   );
 }
