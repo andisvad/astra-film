@@ -3,6 +3,7 @@ import { PageWrapper } from "@/components/layout";
 import { getTeamMembers } from "@/lib/eventival";
 import type { EvPerson } from "@/lib/eventival";
 
+export const dynamic = "force-dynamic";
 export const revalidate = 3600;
 
 export const metadata = {
