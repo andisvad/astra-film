@@ -84,8 +84,8 @@ export function ScreeningsSection({
                 <p className="text-[15px] md:text-[16px] font-['Barlow'] leading-[1.5] text-[#231F20]">
                   Proiecție
                 </p>
-                {/* DocTalk asociat — afișat sub "Proiecție" */}
-                {associatedDocTalk && (
+                {/* DocTalk asociat — afișat doar pe card-ul cu aceeași dată */}
+                {associatedDocTalk && s.date === associatedDocTalk.date && (
                   <Link
                     href={`${ROUTES.festival.doctalks}/${associatedDocTalk.slug}`}
                     className="inline-flex items-center gap-[6px] mt-1 hover:opacity-70 transition-opacity"
