@@ -16,12 +16,7 @@ import { getPackageDetail, getPackageListItems } from "@/app/festival/program/da
 import { getFilmPackages } from "@/lib/eventival";
 import { SECTION_IDS } from "@/app/festival/data";
 
-export const revalidate = 300;
-
-export async function generateStaticParams() {
-  const packages = await getFilmPackages({ sectionIds: [SECTION_IDS.DOCSCHOOL] });
-  return packages.map(p => ({ slug: `pachet-${p.id}` }));
-}
+export const dynamic = "force-dynamic";
 
 function formatDateShort(dateStr: string) {
   const d = new Date(`${dateStr}T12:00:00`);

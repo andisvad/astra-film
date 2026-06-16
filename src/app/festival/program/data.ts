@@ -791,7 +791,7 @@ export async function getGalaBySlug(slug: string): Promise<GalaEntry | null> {
         if (screening) break;
       }
 
-      const filmTitle = film.title_local || film.title_english || film.title_original || film.title;
+      const filmTitle = film.title_local || film.title_english || film.title_original || String(film.id);
       const director  = film.relations?.directors?.map((d: { name: string; surname: string }) => [d.name, d.surname].filter(Boolean).join(" ")).join(", ");
       const country   = film.countries?.map((c: { name: string }) => c.name).join(", ");
       const posterFile = film.materials_files?.find((f: { type: string; file: string }) => f.type === "Poster" || f.type === "Image");
@@ -812,7 +812,7 @@ export async function getGalaBySlug(slug: string): Promise<GalaEntry | null> {
           slug:        `film-${film.id}`,
           director,
           country,
-          year:        film.completion_year,
+          year:        film.completion_year != null ? String(film.completion_year) : undefined,
           duration:    screening?.total_duration_minutes,
           posterUrl:   posterFile?.file,
           relationship: filmRels[i].relationship,

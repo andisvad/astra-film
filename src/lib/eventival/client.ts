@@ -11,10 +11,6 @@ const FESTIVAL = process.env.EVENTIVAL_FESTIVAL ?? "astrafilmfestival";
 const EDITION = process.env.EVENTIVAL_EDITION ?? "2025";
 const TOKEN = process.env.EVENTIVAL_API_TOKEN;
 
-if (!TOKEN && process.env.NODE_ENV === "production") {
-  throw new Error("EVENTIVAL_API_TOKEN is not set. Add it to .env.local");
-}
-
 /** Construiește URL-ul unui endpoint Eventival */
 export function eventivalUrl(
   path: string,
@@ -36,9 +32,13 @@ export async function eventivalFetch<T>(
 
   const url = eventivalUrl(path, params, edition);
 
+  if (!TOKEN) {
+    throw new Error("EVENTIVAL_API_TOKEN is not set. Add it to .env.local");
+  }
+
   const res = await fetch(url, {
     headers: {
-      "x-api-key": TOKEN!,
+      "x-api-key": TOKEN,
       Accept: "application/json",
     },
     next: { revalidate },

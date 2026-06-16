@@ -17,12 +17,7 @@ import { TrailerEmbed } from "@/components/ui/TrailerEmbed";
 import { LinkArrow } from "@/components/ui/LinkArrow";
 import { getDocTalkBySlug, getDocTalkEvents } from "@/app/festival/program/data";
 
-export const revalidate = 300;
-
-export async function generateStaticParams() {
-  const talks = await getDocTalkEvents();
-  return talks.map(t => ({ slug: t.slug }));
-}
+export const dynamic = "force-dynamic";
 
 function formatDateLong(dateStr: string) {
   const d = new Date(`${dateStr}T12:00:00`);

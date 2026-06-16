@@ -22,19 +22,7 @@ import { TrailerEmbed } from "@/components/ui/TrailerEmbed";
 import { LinkArrow } from "@/components/ui/LinkArrow";
 import type { Film } from "@/lib/types";
 
-export const revalidate = 300;
-
-export async function generateStaticParams() {
-  try {
-    const films = await getFilms({ hasScreening: true, skipCustomForms: true, maxResult: 200 });
-    return films.map(f => {
-      const title = f.title_local || f.title_english || f.title_original;
-      return { slug: slugify(`${title}-${f.id}`) };
-    });
-  } catch {
-    return [];
-  }
-}
+export const dynamic = "force-dynamic";
 
 /* ── Metadata list helper ─────────────────────────────────── */
 

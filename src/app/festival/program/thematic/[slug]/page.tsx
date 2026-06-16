@@ -9,19 +9,7 @@ import { getFilmCategorization } from "@/lib/eventival";
 import { getFilms } from "@/lib/eventival";
 import { toListItem } from "@/app/festival/program/data";
 
-export const revalidate = 300;
-
-/** Pre-generare rute pentru subsecțiunile tematice */
-export async function generateStaticParams() {
-  try {
-    const cat = await getFilmCategorization();
-    return cat.sections.map(s => ({
-      slug: s.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, ""),
-    }));
-  } catch {
-    return [];
-  }
-}
+export const dynamic = "force-dynamic";
 
 export default async function ThematicSectionPage({
   params,
