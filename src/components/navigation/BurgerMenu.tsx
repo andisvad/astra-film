@@ -34,11 +34,11 @@ function AffLogoBlock({ onClick, showMeta = true }: { onClick: () => void; showM
       href="/festival"
       onClick={onClick}
       aria-label="Astra Film Festival"
-      className="bg-[#D22729] inline-flex items-center gap-4 px-5 py-3 self-start hover:opacity-90 transition-opacity"
+      className="bg-white inline-flex items-center gap-4 px-5 py-3 self-start hover:opacity-70 transition-opacity"
     >
-      <LogoAFF size="full" />
+      <LogoAFF size="full" className="[&_path]:fill-[#D22729]" />
       {showMeta && (
-        <div className="flex flex-col text-[11px] leading-[1.3] text-black font-heading font-bold whitespace-nowrap">
+        <div className="flex flex-col text-[11px] leading-[1.3] text-af-dark font-heading font-bold whitespace-nowrap">
           <span>32<sup>ND</sup> EDITION</span>
           <span>19–26 OCT 2025</span>
           <span>SIBIU</span>
@@ -54,10 +54,10 @@ function AfjLogoBlock({ onClick }: { onClick: () => void }) {
       href="/junior"
       onClick={onClick}
       aria-label="Astra Film Junior"
-      className="bg-[#FF9819] inline-flex items-center gap-4 px-5 py-3 self-start hover:opacity-90 transition-opacity"
+      className="bg-white inline-flex items-center gap-4 px-5 py-3 self-start hover:opacity-70 transition-opacity"
     >
-      <LogoAFJ size="full" />
-      <div className="flex flex-col text-[11px] leading-[1.3] text-black font-heading font-bold whitespace-nowrap">
+      <LogoAFJ size="full" className="[&_path]:fill-[#FF9819]" />
+      <div className="flex flex-col text-[11px] leading-[1.3] text-af-dark font-heading font-bold whitespace-nowrap">
         <span>EDIȚIA 15</span>
         <span>21–25 OCT 2025</span>
         <span>SIBIU</span>
@@ -120,6 +120,19 @@ function AffLinks({ onClick }: { onClick: () => void }) {
       <NavHeader href={ROUTES.festival.calendar}    label="Program"                  onClick={onClick} />
       <NavHeader href={ROUTES.festival.doctalks}    label="DocTalks"                 onClick={onClick} />
       <NavHeader href={ROUTES.festival.thematic}    label="Secțiuni tematice"        onClick={onClick} />
+      <SubGroup>
+        <NavSub href={`${ROUTES.festival.thematic}/femeie-mam-cu-ce-pre`}                        label="Femeie/Mamă - Cu ce preț?"                       onClick={onClick} />
+        <NavSub href={`${ROUTES.festival.thematic}/occident-o-privire-critic`}                   label="#occident - o privire critică"                    onClick={onClick} />
+        <NavSub href={`${ROUTES.festival.thematic}/dictaturi-ghid-de-supravie-uire`}             label="Dictaturi - ghid de supraviețuire"                onClick={onClick} />
+        <NavSub href={`${ROUTES.festival.thematic}/pe-ambele-p-r-i-ale-frontului-s-ngeros`}     label="Pe ambele părți ale frontului sângeros"           onClick={onClick} />
+        <NavSub href={`${ROUTES.festival.thematic}/masculinitatea-n-criz`}                       label="Masculinitatea în criză"                          onClick={onClick} />
+        <NavSub href={`${ROUTES.festival.thematic}/arta-ca-unealt-de-autoexplorare-i-vindecare`} label="Arta ca unealtă de autoexplorare și vindecare"   onClick={onClick} />
+        <NavSub href={`${ROUTES.festival.thematic}/neo-fascism-online-i-offline`}                label="Neo-fascism Online și Offline"                    onClick={onClick} />
+        <NavSub href={`${ROUTES.festival.thematic}/cum-devii-adult-cum-devii-p-rinte`}           label="Cum devii adult, cum devii părinte"               onClick={onClick} />
+        <NavSub href={`${ROUTES.festival.thematic}/c-nd-presa-devine-o-fabric-de-tiri-false`}    label="Când presa devine o fabrică de știri false"       onClick={onClick} />
+        <NavSub href={`${ROUTES.festival.thematic}/vie-ile-noastre-online`}                      label="Viețile noastre online"                           onClick={onClick} />
+        <NavSub href={`${ROUTES.festival.thematic}/weekend-film-pentru-familie`}                 label="Weekend film pentru familie"                      onClick={onClick} />
+      </SubGroup>
       <NavHeader href={ROUTES.festival.competition} label="Secțiuni competiționale"  onClick={onClick} />
       <SubGroup>
         <NavSub href={`${ROUTES.festival.competition}?tab=romania`}   label="Competiția România"                        onClick={onClick} />
@@ -258,6 +271,19 @@ export function BurgerMenu() {
                 <NavHeader href={ROUTES.festival.calendar} label="Program"           onClick={closeBurger} />
                 <NavHeader href={ROUTES.festival.doctalks} label="DocTalks"          onClick={closeBurger} />
                 <NavHeader href={ROUTES.festival.thematic} label="Secțiuni tematice" onClick={closeBurger} />
+                <SubGroup>
+                  <NavSub href={`${ROUTES.festival.thematic}/femeie-mam-cu-ce-pre`}                        label="Femeie/Mamă - Cu ce preț?"                      onClick={closeBurger} />
+                  <NavSub href={`${ROUTES.festival.thematic}/occident-o-privire-critic`}                   label="#occident - o privire critică"                   onClick={closeBurger} />
+                  <NavSub href={`${ROUTES.festival.thematic}/dictaturi-ghid-de-supravie-uire`}             label="Dictaturi - ghid de supraviețuire"               onClick={closeBurger} />
+                  <NavSub href={`${ROUTES.festival.thematic}/pe-ambele-p-r-i-ale-frontului-s-ngeros`}     label="Pe ambele părți ale frontului sângeros"          onClick={closeBurger} />
+                  <NavSub href={`${ROUTES.festival.thematic}/masculinitatea-n-criz`}                       label="Masculinitatea în criză"                         onClick={closeBurger} />
+                  <NavSub href={`${ROUTES.festival.thematic}/arta-ca-unealt-de-autoexplorare-i-vindecare`} label="Arta ca unealtă de autoexplorare și vindecare"  onClick={closeBurger} />
+                  <NavSub href={`${ROUTES.festival.thematic}/neo-fascism-online-i-offline`}                label="Neo-fascism Online și Offline"                   onClick={closeBurger} />
+                  <NavSub href={`${ROUTES.festival.thematic}/cum-devii-adult-cum-devii-p-rinte`}           label="Cum devii adult, cum devii părinte"              onClick={closeBurger} />
+                  <NavSub href={`${ROUTES.festival.thematic}/c-nd-presa-devine-o-fabric-de-tiri-false`}    label="Când presa devine o fabrică de știri false"      onClick={closeBurger} />
+                  <NavSub href={`${ROUTES.festival.thematic}/vie-ile-noastre-online`}                      label="Viețile noastre online"                          onClick={closeBurger} />
+                  <NavSub href={`${ROUTES.festival.thematic}/weekend-film-pentru-familie`}                 label="Weekend film pentru familie"                     onClick={closeBurger} />
+                </SubGroup>
               </div>
             </div>
 
