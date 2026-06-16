@@ -165,7 +165,7 @@ export interface Event {
   id: string;
   slug: string;
   title: string;
-  type: "exhibition" | "concert" | "doctalk" | "screening" | "workshop";
+  type: "exhibition" | "concert" | "doctalk" | "screening" | "workshop" | "gala";
   description: string;
   imageUrl: string;
   date: string;

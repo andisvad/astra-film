@@ -8,8 +8,8 @@ export const ROUTES = {
   festival: {
     root: "/festival",
     program: "/festival/program",
-    calendar: "/festival/program/calendar",
-    calendarList: "/festival/program/calendar/list",
+    calendar: "/festival/program/calendar/list",
+    calendarTable: "/festival/program/calendar",
     competition: "/festival/program/competition",
     thematic: "/festival/program/thematic",
     exhibitions: "/festival/program/exhibitions",

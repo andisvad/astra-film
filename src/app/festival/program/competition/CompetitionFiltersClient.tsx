@@ -69,14 +69,16 @@ const BASE_TABS: TabItem[] = [
 
 interface Props {
   films: ListItemWithSection[];
+  initialTab?: string;
 }
 
 /**
  * Client component that owns tab selection state and drives film filtering.
  * The server passes all competition films (with sectionName); we filter locally.
+ * initialTab comes from ?tab= URL param (resolved server-side).
  */
-export function CompetitionFiltersClient({ films }: Props) {
-  const [activeTab, setActiveTab] = useState("toate");
+export function CompetitionFiltersClient({ films, initialTab = "toate" }: Props) {
+  const [activeTab, setActiveTab] = useState(initialTab);
 
   /* ── Compute per-section film counts from the films array ─── */
   const sectionCounts = useMemo(() => {

@@ -59,7 +59,22 @@ function CompetitionHero() {
   );
 }
 
-export default async function CompetitionPage() {
+const SLUG_TO_TAB: Record<string, string> = {
+  "romania":   "Competiția România",
+  "est":       "Competiția Central și Est-Europeană",
+  "voci":      "Voci emergente",
+  "docschool": "DocSchool",
+  "docshort":  "DocShort",
+};
+
+export default async function CompetitionPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ tab?: string }>;
+}) {
+  const { tab } = await searchParams;
+  const initialTab = (tab && SLUG_TO_TAB[tab.toLowerCase()]) ?? "toate";
+
   // Fetch all sections in parallel — regular films + package sections
   const [competitionFilms, docschoolPackages, docshortPackages] = await Promise.all([
     getMultiSectionListItemsWithSection([
@@ -84,7 +99,7 @@ export default async function CompetitionPage() {
   return (
     <>
       <CompetitionHero />
-      <CompetitionFiltersClient films={films} />
+      <CompetitionFiltersClient films={films} initialTab={initialTab} />
     </>
   );
 }

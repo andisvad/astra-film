@@ -36,62 +36,71 @@ export function EventPageLayout({
       brand="aff"
       navLinks={[
         { label: "Program", href: "/festival/program" },
-        { label: "Calendar", href: "/festival/program/calendar" },
+        { label: "Calendar", href: "/festival/program/calendar/list" },
       ]}
     >
       <Breadcrumbs
         items={[
           { label: "Acasa", href: "/" },
           { label: "Festival", href: "/festival" },
-          { label: event.type === "exhibition" ? "Expozitii" : "Concerte", href: `/festival/program/${event.type === "exhibition" ? "exhibitions" : "concerts"}` },
+          {
+            label: event.type === "exhibition" ? "Expozitii" : event.type === "gala" ? "Gale" : "Concerte",
+            href: event.type === "exhibition" ? "/festival/program/exhibitions" : event.type === "gala" ? "/festival/program" : "/festival/program/concerts",
+          },
           { label: event.title },
         ]}
       />
 
-      {/* Event hero */}
+      {/* Event hero — mobile: stacked; desktop: image left + content right */}
       <section className="bg-white">
         <Container className="pt-5 pb-10 md:pb-16">
-          {/* Hero image */}
-          <div className="relative w-full aspect-[16/9] md:aspect-[1440/755] overflow-hidden bg-af-light-gray mb-8 md:mb-12">
-            <Image
-              src={event.imageUrl}
-              alt={event.title}
-              fill
-              className="object-cover"
-              sizes="100vw"
-              priority
-            />
-          </div>
+          <div className="flex flex-col md:flex-row gap-8 md:gap-20 items-start md:items-center">
 
-          {/* Event details */}
-          <div className="flex flex-col gap-6 max-w-[800px]">
-            <h1 className="font-heading font-bold text-[36px] md:text-[60px] leading-[1.2] text-af-dark">
-              {event.title}
-            </h1>
-
-            <div className="flex flex-wrap gap-4 text-body text-af-dark">
-              <span className="font-semibold">{event.date}</span>
-              <span>|</span>
-              <span>{event.time}</span>
-              <span>|</span>
-              <span>{event.venue}</span>
+            {/* Image */}
+            <div className="relative w-full md:flex-shrink-0 md:w-[480px] aspect-[16/9] md:aspect-auto md:h-[560px] overflow-hidden bg-af-light-gray">
+              <Image
+                src={event.imageUrl}
+                alt={event.title}
+                fill
+                className="object-cover"
+                sizes="(max-width: 768px) 100vw, 480px"
+                priority
+              />
             </div>
 
-            <p className="text-body-lg text-af-dark">{event.description}</p>
+            {/* Content */}
+            <div className="flex flex-col gap-6 flex-1 min-w-0">
+              <h1 className="font-heading font-bold text-[28px] md:text-[60px] leading-[1.2] text-af-dark">
+                {event.title}
+              </h1>
 
-            {/* Event tags */}
-            {event.tags.length > 0 && (
-              <div className="flex flex-wrap gap-3">
-                {event.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="inline-flex items-center h-[28px] px-6 py-3 bg-aff-red text-[14px] font-body font-semibold text-white"
-                  >
-                    {tag}
-                  </span>
-                ))}
+              <div className="flex flex-wrap gap-4 text-body text-af-dark">
+                <span className="font-semibold">{event.date}</span>
+                <span>|</span>
+                <span>{event.time}</span>
+                <span>|</span>
+                <span>{event.venue}</span>
               </div>
-            )}
+
+              {event.description && (
+                <p className="text-body-lg text-af-dark">{event.description}</p>
+              )}
+
+              {/* Event tags */}
+              {event.tags.length > 0 && (
+                <div className="flex flex-wrap gap-3">
+                  {event.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="inline-flex items-center h-[28px] px-6 py-3 bg-aff-red text-[14px] font-body font-semibold text-white"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </div>
+
           </div>
         </Container>
       </section>

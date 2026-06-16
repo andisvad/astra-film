@@ -284,6 +284,17 @@ export interface FilmDetailData {
     venue: string;
     posterUrl?: string;
   };
+  /** Pachetul DocSchool sau DocShort din care face parte filmul (dacă există) */
+  associatedPackage?: {
+    slug: string;
+    title: string;
+    section: "DocSchool" | "DocShort";
+    packageUrl: string;
+    posterUrl?: string;
+    date?: string;
+    time?: string;
+    venue?: string;
+  };
 }
 
 export async function getFilmDetailData(slug: string): Promise<FilmDetailData | null> {
@@ -364,7 +375,43 @@ export async function getFilmDetailData(slug: string): Promise<FilmDetailData | 
     }
   } catch { /* non-critical — pagina se afișează fără */ }
 
-  return { film, relatedFilms, associatedDocTalk };
+  // Pachet DocSchool / DocShort asociat
+  let associatedPackage: FilmDetailData["associatedPackage"] = undefined;
+  try {
+    const [docSchoolPackages, docShortPackages] = await Promise.all([
+      getPackageListItems(SECTION_IDS.DOCSCHOOL),
+      getPackageListItems(SECTION_IDS.DOCSHORT),
+    ]);
+    const docSchoolPkg = docSchoolPackages.find(p => p.filmIds.includes(editionId));
+    if (docSchoolPkg) {
+      associatedPackage = {
+        slug:       docSchoolPkg.slug,
+        title:      docSchoolPkg.title,
+        section:    "DocSchool",
+        packageUrl: `/festival/program/docschool/${docSchoolPkg.slug}`,
+        posterUrl:  docSchoolPkg.posterUrl,
+        date:       docSchoolPkg.date,
+        time:       docSchoolPkg.time,
+        venue:      docSchoolPkg.venue,
+      };
+    } else {
+      const docShortPkg = docShortPackages.find(p => p.filmIds.includes(editionId));
+      if (docShortPkg) {
+        associatedPackage = {
+          slug:       docShortPkg.slug,
+          title:      docShortPkg.title,
+          section:    "DocShort",
+          packageUrl: `/festival/program/docshort/${docShortPkg.slug}`,
+          posterUrl:  docShortPkg.posterUrl,
+          date:       docShortPkg.date,
+          time:       docShortPkg.time,
+          venue:      docShortPkg.venue,
+        };
+      }
+    }
+  } catch { /* non-critical */ }
+
+  return { film, relatedFilms, associatedDocTalk, associatedPackage };
 }
 
 /* ── Video URL helper ────────────────────────────────────── */
@@ -617,6 +664,177 @@ export async function getEventBySlugFromEventival(slug: string): Promise<SimpleE
   return mapEvEventToSimple(ev, kind);
 }
 
+/* ── Gală events ─────────────────────────────────────────── */
+
+export interface GalaChildEvent {
+  id: string;
+  slug: string;
+  title: string;
+  type: string;
+  time: string;
+  endTime: string;
+  venue: string;
+  /** Film proiectat în cadrul copil-evenimentului */
+  film?: {
+    id: number;
+    title: string;
+    slug: string;
+    director?: string;
+    country?: string;
+    year?: string;
+    duration?: number;
+    posterUrl?: string;
+    relationship?: string;
+  };
+  speakers: Array<{ name: string; role: string }>;
+  ticketsUrl?: string;
+}
+
+export interface GalaEntry extends SimpleEventEntry {
+  /** Evenimentele copil ale galei (direction="from") */
+  childEvents: GalaChildEvent[];
+  /** Filmele direct asociate galei (relations.films) */
+  films: Array<{
+    id: number;
+    title: string;
+    slug: string;
+    director?: string;
+    country?: string;
+    year?: string;
+    duration?: number;
+    posterUrl?: string;
+    relationship?: string;
+  }>;
+}
+
+function isGalaType(ev: EvEvent): boolean {
+  return ev.types?.some(t => ["Public", "Gala", "Gală"].includes(t.name)) ?? false;
+}
+
+export async function getGalaBySlug(slug: string): Promise<GalaEntry | null> {
+  const idStr = slug.replace(/^event-/, "");
+  const id    = parseInt(idStr, 10);
+  if (isNaN(id)) return null;
+
+  const ev = await getEventById(id).catch(() => null);
+  if (!ev || !isGalaType(ev)) return null;
+
+  // Fetch all child events in parallel
+  const fromRelations = (ev.relations?.events ?? []).filter(r => r.direction === "from");
+  const childEvResults = await Promise.all(
+    fromRelations.map(r => getEventById(r.id).catch(() => null))
+  );
+  const childEvs = childEvResults.filter((c): c is EvEvent => c !== null);
+
+  // For each child event, also fetch Introduction/End-screening films in parallel
+  type FilmRelWithParent = { filmId: number; relationship: string; parentEv: EvEvent };
+  const filmRels: FilmRelWithParent[] = [];
+  for (const c of childEvs) {
+    for (const rel of c.relations?.films ?? []) {
+      const isIntro = rel.relationship?.toLowerCase().includes("introduction");
+      const isEnd   = rel.relationship?.toLowerCase().includes("end");
+      if (isIntro || isEnd) filmRels.push({ filmId: rel.id, relationship: rel.relationship, parentEv: c });
+    }
+  }
+  const filmResults = await Promise.all(
+    filmRels.map(({ filmId }) => getFilmById(filmId).catch(() => null))
+  );
+
+  function toTime(iso: string) {
+    return new Date(iso).toLocaleTimeString("ro-RO", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Bucharest" });
+  }
+
+  const childEvents: GalaChildEvent[] = [];
+
+  // Prepend the gala parent event itself as the first programme slot (e.g. 19:00–19:30 opening)
+  childEvents.push({
+    id:        String(ev.id),
+    slug:      `event-${ev.id}`,
+    title:     ev.name_local || ev.name,
+    type:      ev.types?.[0]?.name ?? "Public",
+    time:      toTime(ev.start),
+    endTime:   toTime(ev.end),
+    venue:     VENUE_MAP[ev.venue?.id] ?? ev.venue?.name ?? "—",
+    film:      undefined,
+    speakers:  (ev.relations?.people ?? []).map(p => ({ name: p.name, role: p.relationship })),
+    ticketsUrl: ev.ticketing_url || undefined,
+  });
+
+  for (const c of childEvs.sort((a, b) => a.start.localeCompare(b.start))) {
+    // Row for the child event itself
+    childEvents.push({
+      id:       String(c.id),
+      slug:     `event-${c.id}`,
+      title:    c.name_local || c.name,
+      type:     c.types?.[0]?.name ?? "Event",
+      time:     toTime(c.start),
+      endTime:  toTime(c.end),
+      venue:    VENUE_MAP[c.venue?.id] ?? c.venue?.name ?? "—",
+      film:     undefined,
+      speakers: (c.relations?.people ?? []).map(p => ({ name: p.name, role: p.relationship })),
+      ticketsUrl: c.ticketing_url || undefined,
+    });
+
+    // Rows for Introduction/End screenings attached to this child event
+    for (let i = 0; i < filmRels.length; i++) {
+      if (filmRels[i].parentEv.id !== c.id) continue;
+      const film = filmResults[i];
+      if (!film) continue;
+
+      // Find the actual screening on the same day as the child event
+      const day = c.start.slice(0, 10);
+      let screening = null;
+      for (const print of film.prints ?? []) {
+        for (const s of print.screenings ?? []) {
+          if (s.time_start.slice(0, 10) === day) { screening = s; break; }
+        }
+        if (screening) break;
+      }
+
+      const filmTitle = film.title_local || film.title_english || film.title_original || film.title;
+      const director  = film.relations?.directors?.map((d: { name: string; surname: string }) => [d.name, d.surname].filter(Boolean).join(" ")).join(", ");
+      const country   = film.countries?.map((c: { name: string }) => c.name).join(", ");
+      const posterFile = film.materials_files?.find((f: { type: string; file: string }) => f.type === "Poster" || f.type === "Image");
+
+      childEvents.push({
+        id:      `film-${film.id}`,
+        slug:    `film-${film.id}`,
+        title:   filmTitle,
+        type:    "Screening",
+        time:    screening ? toTime(screening.time_start) : toTime(c.end),
+        endTime: screening ? new Date(new Date(screening.time_start).getTime() + (screening.total_duration_minutes ?? 0) * 60_000)
+                               .toLocaleTimeString("ro-RO", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Bucharest" })
+                           : "—",
+        venue:   screening ? (VENUE_MAP[screening.venue_id] ?? c.venue?.name ?? "—") : (VENUE_MAP[c.venue?.id] ?? c.venue?.name ?? "—"),
+        film: {
+          id:          film.id,
+          title:       filmTitle,
+          slug:        `film-${film.id}`,
+          director,
+          country,
+          year:        film.completion_year,
+          duration:    screening?.total_duration_minutes,
+          posterUrl:   posterFile?.file,
+          relationship: filmRels[i].relationship,
+        },
+        speakers:   [],
+        ticketsUrl: screening?.ticketing_url || c.ticketing_url || undefined,
+      });
+    }
+  }
+
+  // Films directly on the gala event
+  const films = (ev.relations?.films ?? []).map(f => ({
+    id:           f.id,
+    title:        f.title,
+    slug:         `film-${f.id}`,
+    relationship: f.relationship,
+  }));
+
+  const base = mapEvEventToSimple(ev, "gala");
+  return { ...base, childEvents, films };
+}
+
 /* ── Film Packages (DocSchool / DocShort) data ───────────── */
 
 export interface PackageListItem {
@@ -638,6 +856,8 @@ export async function getPackageListItems(sectionId: number): Promise<PackageLis
 
   return packages
     .filter(pkg => {
+      // Verifică că pachetul aparține exact secțiunii cerute (API poate returna pachete cross-section)
+      if (!pkg.sections?.some(s => s.id === sectionId)) return false;
       // Păstrează doar pachete cu cel puțin o proiecție în perioada AFF Sibiu
       return pkg.screenings?.some(s =>
         SIBIU_VENUE_IDS.has(s.venue_id) &&
@@ -1101,6 +1321,25 @@ function mapEvEventToCalendarEvent(
   const fromRelations = (ev.relations?.events ?? []).filter(r => r.direction === "from");
   if (fromRelations.length > 0) {
     const flat: CalendarChildEvent[] = [];
+
+    // For gala umbrella events, prepend the gala itself as the first programme slot
+    const isGala = ev.types?.some(t => ["Public", "Gala", "Gală"].includes(t.name)) ?? false;
+    if (isGala) {
+      flat.push({
+        id:          `ev-${ev.id}`,
+        eventType:   "event",
+        slug:        `event-${ev.id}`,
+        title:       title,
+        startTime:   talkStart,
+        endTime:     talkEnd,
+        duration:    talkDuration,
+        speakers:    (ev.relations?.people ?? []).map(p => ({
+                       name: p.name, role: p.relationship ?? "Host",
+                     })),
+        section:     typeName,
+        sectionColor,
+      });
+    }
 
     for (const r of fromRelations) {
       const childEv = eventMap.get(r.id);

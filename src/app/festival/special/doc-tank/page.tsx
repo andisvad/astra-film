@@ -11,7 +11,7 @@ export default function DocTankPage() {
   return (
     <PageWrapper brand="aff" navLinks={[
       { label: "Program", href: "/festival/program" },
-      { label: "Calendar", href: "/festival/program/calendar" },
+      { label: "Calendar", href: "/festival/program/calendar/list" },
     ]}>
       <Breadcrumbs items={[
         { label: "Acasa", href: "/" },

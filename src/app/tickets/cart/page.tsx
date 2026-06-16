@@ -81,7 +81,7 @@ export default function CartPage() {
               </div>
 
               <Link
-                href="/festival/program/calendar"
+                href="/festival/program/calendar/list"
                 className="text-link text-af-dark hover:text-aff-red transition-colors mt-6 inline-block"
               >
                 ← Continua cumparaturile

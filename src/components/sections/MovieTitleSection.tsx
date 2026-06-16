@@ -3,6 +3,7 @@ import { cn } from "@/lib/utils";
 import { Container } from "@/components/layout";
 import { FilmBadges } from "@/components/ui/FilmBadges";
 import { DocTalkBannerCard } from "./DocTalkBannerCard";
+import { PackageBannerCard } from "./PackageBannerCard";
 import type { Film } from "@/lib/types";
 
 interface MovieTitleSectionProps {
@@ -15,6 +16,16 @@ interface MovieTitleSectionProps {
     time: string;
     venue: string;
     posterUrl?: string;
+  };
+  associatedPackage?: {
+    slug: string;
+    title: string;
+    section: "DocSchool" | "DocShort";
+    packageUrl: string;
+    posterUrl?: string;
+    date?: string;
+    time?: string;
+    venue?: string;
   };
 }
 
@@ -30,7 +41,7 @@ interface MovieTitleSectionProps {
  *
  * Mobile: stacked — poster full-width, then text below
  */
-export function MovieTitleSection({ film, className, associatedDocTalk }: MovieTitleSectionProps) {
+export function MovieTitleSection({ film, className, associatedDocTalk, associatedPackage }: MovieTitleSectionProps) {
   return (
     <section className={cn("bg-white", className)}>
       <Container className="pt-5 pb-16 flex flex-col lg:flex-row gap-10 lg:gap-20 items-start">
@@ -73,6 +84,11 @@ export function MovieTitleSection({ film, className, associatedDocTalk }: MovieT
           {/* "Parte din DocTalk" — afișat sub taguri, exact ca în Figma */}
           {associatedDocTalk && (
             <DocTalkBannerCard {...associatedDocTalk} />
+          )}
+
+          {/* "Parte din DocSchool / DocShort" — afișat când filmul e în pachet */}
+          {associatedPackage && (
+            <PackageBannerCard {...associatedPackage} />
           )}
         </div>
       </Container>

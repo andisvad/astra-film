@@ -122,11 +122,11 @@ function AffLinks({ onClick }: { onClick: () => void }) {
       <NavHeader href={ROUTES.festival.thematic}    label="Secțiuni tematice"        onClick={onClick} />
       <NavHeader href={ROUTES.festival.competition} label="Secțiuni competiționale"  onClick={onClick} />
       <SubGroup>
-        <NavSub href={ROUTES.festival.competition} label="Competiția România"                          onClick={onClick} />
-        <NavSub href={ROUTES.festival.competition} label="Competiția Central și Est-Europeană"         onClick={onClick} />
-        <NavSub href={ROUTES.festival.competition} label="Voci emergente ale Filmului Documentar"      onClick={onClick} />
-        <NavSub href={ROUTES.festival.competition} label="DocSchool"                                   onClick={onClick} />
-        <NavSub href={ROUTES.festival.competition} label="DocShort"                                    onClick={onClick} />
+        <NavSub href={`${ROUTES.festival.competition}?tab=romania`}   label="Competiția România"                        onClick={onClick} />
+        <NavSub href={`${ROUTES.festival.competition}?tab=est`}       label="Competiția Central și Est-Europeană"       onClick={onClick} />
+        <NavSub href={`${ROUTES.festival.competition}?tab=voci`}      label="Voci emergente ale Filmului Documentar"    onClick={onClick} />
+        <NavSub href={`${ROUTES.festival.competition}?tab=docschool`} label="DocSchool"                                 onClick={onClick} />
+        <NavSub href={`${ROUTES.festival.competition}?tab=docshort`}  label="DocShort"                                  onClick={onClick} />
       </SubGroup>
       <NavHeader href={ROUTES.festival.docTank}       label="DocTank"               onClick={onClick} />
       <NavHeader href={ROUTES.festival.docStudentHub} label="DocStudentHub"         onClick={onClick} />
@@ -265,11 +265,11 @@ export function BurgerMenu() {
             <div className="w-[391px] shrink-0 pl-[40px] py-[46px] flex flex-col gap-[10px]">
               <NavHeader href={ROUTES.festival.competition} label="Secțiuni competiționale" onClick={closeBurger} />
               <SubGroup>
-                <NavSub href={ROUTES.festival.competition} label="Competiția România"                        onClick={closeBurger} />
-                <NavSub href={ROUTES.festival.competition} label="Competiția Central și Est-Europeană"       onClick={closeBurger} />
-                <NavSub href={ROUTES.festival.competition} label="Voci emergente ale Filmului Documentar"    onClick={closeBurger} />
-                <NavSub href={ROUTES.festival.competition} label="DocSchool"                                 onClick={closeBurger} />
-                <NavSub href={ROUTES.festival.competition} label="DocShort"                                  onClick={closeBurger} />
+                <NavSub href={`${ROUTES.festival.competition}?tab=romania`}   label="Competiția România"                      onClick={closeBurger} />
+                <NavSub href={`${ROUTES.festival.competition}?tab=est`}       label="Competiția Central și Est-Europeană"     onClick={closeBurger} />
+                <NavSub href={`${ROUTES.festival.competition}?tab=voci`}      label="Voci emergente ale Filmului Documentar"  onClick={closeBurger} />
+                <NavSub href={`${ROUTES.festival.competition}?tab=docschool`} label="DocSchool"                               onClick={closeBurger} />
+                <NavSub href={`${ROUTES.festival.competition}?tab=docshort`}  label="DocShort"                                onClick={closeBurger} />
               </SubGroup>
               <NavHeader href={ROUTES.festival.docTank}       label="DocTank"              onClick={closeBurger} />
               <NavHeader href={ROUTES.festival.docStudentHub} label="DocStudentHub"        onClick={closeBurger} />

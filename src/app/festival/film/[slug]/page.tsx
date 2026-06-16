@@ -123,7 +123,7 @@ export default async function FilmPage({
   const data = await getFilmDetailData(slug);
   if (!data) notFound();
 
-  const { film, relatedFilms, associatedDocTalk } = data;
+  const { film, relatedFilms, associatedDocTalk, associatedPackage } = data;
   const metadata = buildMetadata(film);
 
   return (
@@ -140,8 +140,8 @@ export default async function FilmPage({
         </nav>
       </div>
 
-      {/* ── Movie title (+ "Parte din DocTalk" dacă există) ──────── */}
-      <MovieTitleSection film={film} associatedDocTalk={associatedDocTalk} />
+      {/* ── Movie title (+ "Parte din DocTalk/DocSchool/DocShort" dacă există) ──────── */}
+      <MovieTitleSection film={film} associatedDocTalk={associatedDocTalk} associatedPackage={associatedPackage} />
 
       {/* ── Proiecții ─────────────────────────────────────────── */}
       {film.screenings.length > 0 && (

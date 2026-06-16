@@ -53,7 +53,7 @@ export function ListPageLayout({
       brand="aff"
       navLinks={[
         { label: "Program", href: "/festival/program" },
-        { label: "Calendar", href: "/festival/program/calendar" },
+        { label: "Calendar", href: "/festival/program/calendar/list" },
         { label: "Bilete", href: "/festival/tickets" },
       ]}
     >
