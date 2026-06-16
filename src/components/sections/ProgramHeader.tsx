@@ -76,17 +76,6 @@ export function ProgramHeader({
           {/* Desktop view toggle + search — buttons, fără navigare */}
           <div className="hidden lg:flex items-center gap-[24px] pl-[20px] pt-[20px]">
             <button
-              onClick={() => onViewChange("calendar")}
-              aria-label="Vizualizare calendar"
-              aria-pressed={view === "calendar"}
-              className={cn(
-                "flex items-center justify-center size-[38px] transition-colors text-af-dark",
-                view === "calendar" ? "bg-aff-red text-white" : "hover:bg-af-light-gray"
-              )}
-            >
-              <Icon name="grid_view" size={20} className={view === "calendar" ? "opacity-100" : "opacity-40"} />
-            </button>
-            <button
               onClick={() => onViewChange("list")}
               aria-label="Vizualizare listă"
               aria-pressed={view === "list"}
@@ -96,6 +85,17 @@ export function ProgramHeader({
               )}
             >
               <Icon name="view_list" size={20} className={view === "list" ? "opacity-100" : "opacity-40"} />
+            </button>
+            <button
+              onClick={() => onViewChange("calendar")}
+              aria-label="Vizualizare calendar"
+              aria-pressed={view === "calendar"}
+              className={cn(
+                "flex items-center justify-center size-[38px] transition-colors text-af-dark",
+                view === "calendar" ? "bg-aff-red text-white" : "hover:bg-af-light-gray"
+              )}
+            >
+              <Icon name="grid_view" size={20} className={view === "calendar" ? "opacity-100" : "opacity-40"} />
             </button>
             <ProgramSearch />
             {activeFilterCount > 0 && (
@@ -125,17 +125,6 @@ export function ProgramHeader({
               )}
             </button>
             <button
-              onClick={() => onViewChange("calendar")}
-              aria-label="Vizualizare calendar"
-              aria-pressed={view === "calendar"}
-              className={cn(
-                "flex items-center justify-center w-[38px] h-[38px] transition-colors",
-                view === "calendar" ? "bg-aff-red text-white" : "text-af-dark hover:bg-af-light-gray"
-              )}
-            >
-              <Icon name="grid_view" size={20} className={view === "calendar" ? "opacity-100" : "opacity-40"} />
-            </button>
-            <button
               onClick={() => onViewChange("list")}
               aria-label="Vizualizare listă"
               aria-pressed={view === "list"}
@@ -145,6 +134,17 @@ export function ProgramHeader({
               )}
             >
               <Icon name="view_list" size={20} className={view === "list" ? "opacity-100" : "opacity-40"} />
+            </button>
+            <button
+              onClick={() => onViewChange("calendar")}
+              aria-label="Vizualizare calendar"
+              aria-pressed={view === "calendar"}
+              className={cn(
+                "flex items-center justify-center w-[38px] h-[38px] transition-colors",
+                view === "calendar" ? "bg-aff-red text-white" : "text-af-dark hover:bg-af-light-gray"
+              )}
+            >
+              <Icon name="grid_view" size={20} className={view === "calendar" ? "opacity-100" : "opacity-40"} />
             </button>
             <ProgramSearch />
           </div>
