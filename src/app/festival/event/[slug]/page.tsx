@@ -297,15 +297,15 @@ function PersonCard({ person, role }: { person: EvPerson; role?: string }) {
   const name = [person.first_name, person.last_name].filter(Boolean).join(" ");
   const bio  = person.biography_local || person.biography || "";
   return (
-    <div className="flex flex-col gap-3">
-      <div className="relative w-full aspect-[3/4] bg-af-light-gray overflow-hidden">
+    <div className="flex flex-col gap-3 items-center text-center">
+      <div className="relative w-full max-w-[200px] aspect-square rounded-full bg-af-light-gray overflow-hidden">
         {person.profile_photo ? (
           <Image
             src={person.profile_photo}
             alt={name}
             fill
             className="object-cover"
-            sizes="(max-width: 768px) 50vw, 25vw"
+            sizes="(max-width: 768px) 50vw, 200px"
             unoptimized
           />
         ) : (

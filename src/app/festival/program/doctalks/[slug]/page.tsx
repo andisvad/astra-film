@@ -263,7 +263,7 @@ export default async function DocTalkDetailPage({
                   <p className="text-[16px] md:text-[18px] font-['Barlow'] leading-[1.5] text-[#231F20]">Moderator:</p>
                   {moderators.map((s, i) => (
                     <div key={i} className="flex gap-5 md:gap-8 items-start">
-                      <div className="flex-shrink-0 size-16 md:size-20 bg-[#F4F2F2]" />
+                      <div className="flex-shrink-0 size-16 md:size-20 rounded-full bg-[#F4F2F2]" />
                       <div className="flex-1 min-w-0">
                         <p className="text-[18px] md:text-[20px] font-bold font-['Barlow'] text-[#231F20]">{s.name}</p>
                         <p className="text-[14px] md:text-[16px] font-['Barlow'] text-[#231F20]">{s.role}</p>
@@ -279,7 +279,7 @@ export default async function DocTalkDetailPage({
                   <p className="text-[16px] md:text-[18px] font-['Barlow'] leading-[1.5] text-[#231F20]">Invitați:</p>
                   {guests.map((s, i) => (
                     <div key={i} className="flex gap-5 md:gap-8 items-start">
-                      <div className="flex-shrink-0 size-16 md:size-20 bg-[#F4F2F2]" />
+                      <div className="flex-shrink-0 size-16 md:size-20 rounded-full bg-[#F4F2F2]" />
                       <div className="flex-1 min-w-0">
                         <p className="text-[18px] md:text-[20px] font-bold font-['Barlow'] text-[#231F20]">{s.name}</p>
                         <p className="text-[14px] md:text-[16px] font-['Barlow'] text-[#231F20]">{s.role}</p>

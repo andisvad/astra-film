@@ -123,15 +123,15 @@ function TeamMemberCard({ person }: { person: EvPerson }) {
   const company = person.contacts?.[0]?.company?.name ?? "";
 
   return (
-    <div className="flex flex-col gap-3">
-      <div className="relative w-full aspect-square bg-af-light-gray overflow-hidden">
+    <div className="flex flex-col gap-3 items-center text-center">
+      <div className="relative w-full max-w-[160px] aspect-square rounded-full bg-af-light-gray overflow-hidden">
         {person.profile_photo ? (
           <Image
             src={person.profile_photo}
             alt={name}
             fill
             className="object-cover"
-            sizes="(max-width: 768px) 50vw, 25vw"
+            sizes="(max-width: 768px) 50vw, 160px"
             unoptimized
           />
         ) : (
