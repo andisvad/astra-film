@@ -1,47 +1,111 @@
-"use client";
-
-import { use } from "react";
+import { notFound } from "next/navigation";
 import Image from "next/image";
-import { PageWrapper, Container } from "@/components/layout";
-import { Breadcrumbs } from "@/components/navigation";
-import { Tag } from "@/components/ui";
+import Link from "next/link";
+import { PageWrapper } from "@/components/layout";
+import { NewsCard } from "@/components/cards";
+import { ShareButtons } from "@/components/ui/ShareButtons";
+import { getNewsArticleBySlug, getRelatedNews } from "@/lib/news";
 
-export default function NewsArticlePage({
+function formatDateRo(dateStr: string): string {
+  const d = new Date(`${dateStr}T12:00:00`);
+  return d.toLocaleDateString("ro-RO", { day: "numeric", month: "long", year: "numeric" });
+}
+
+/* ── Page ─────────────────────────────────────────────────── */
+
+export default async function NewsArticlePage({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }) {
-  const { slug } = use(params);
+  const { slug } = await params;
+  const article = getNewsArticleBySlug(slug);
+  if (!article) notFound();
+
+  const related = getRelatedNews(slug, 3);
 
   return (
     <PageWrapper brand="aff">
-      <Breadcrumbs items={[
-        { label: "Acasa", href: "/" },
-        { label: "Festival", href: "/festival" },
-        { label: "Stiri", href: "/festival/news" },
-        { label: "Articol" },
-      ]} />
-      <article className="bg-white">
-        <Container className="pt-5 pb-16">
-          {/* Hero image */}
-          <div className="relative w-full aspect-[632/300] md:aspect-[1312/500] overflow-hidden bg-af-light-gray mb-8">
-            <Image src="/images/placeholders/news-1.jpg" alt="" fill className="object-cover" sizes="100vw" priority />
-            <Tag className="absolute top-0 left-0">Eticheta</Tag>
-          </div>
-          {/* Article content */}
-          <div className="max-w-[800px]">
-            <h1 className="font-heading font-bold text-[30px] md:text-[48px] leading-[1.2] text-af-dark mb-4">
-              S-au deschis inscrierile pentru Astra Film Festival 2025
-            </h1>
-            <p className="text-small text-af-dark/50 mb-8">15 martie 2025</p>
-            <div className="text-body-lg text-af-dark space-y-6">
-              <p>Festivalul International de Film Documentar Astra Film de la Sibiu a deschis sesiunea de inscrieri pentru editia 2025.</p>
-              <p>Cineasti din intreaga lume sunt invitati sa inscrie productii documentare realizate dupa 1 ianuarie 2024. Festivalul accepta inscrierea filmelor de lungmetraj, scurtmetraj si filme de animatie documentara.</p>
-              <p>Astra Film Festival 2025 va avea loc in perioada 19-26 octombrie la Sibiu, Romania. Editia din acest an se anunta a fi una speciala, marcand cea de-a 32-a editie a festivalului.</p>
+      <main className="min-h-screen bg-white">
+
+        {/* Breadcrumb */}
+        <div className="px-5 lg:px-16 pt-8 lg:pt-[60px]">
+          <nav className="font-body text-[12px] text-af-dark flex flex-wrap gap-1">
+            <Link href="/" className="hover:underline">AFF</Link>
+            <span className="mx-1">{">"}</span>
+            <Link href="/festival" className="hover:underline">Arhivă</Link>
+            <span className="mx-1">{">"}</span>
+            <Link href="/festival/news" className="hover:underline">Știri</Link>
+          </nav>
+        </div>
+
+        {/* ── Hero: title (left) + image (right) ─────────────── */}
+        <section className="px-5 lg:px-16 pt-8 lg:pt-10 pb-8 lg:pb-12 max-w-[1440px] mx-auto">
+          <div className="flex flex-col lg:flex-row gap-8 lg:gap-16 items-start">
+
+            {/* Left: title + date + share */}
+            <div className="flex-1 min-w-0 flex flex-col gap-6">
+              <h1 className="font-heading font-bold text-[32px] lg:text-[56px] leading-[1.15] text-af-dark">
+                {article.title}
+              </h1>
+              <div className="flex flex-col gap-4">
+                <p className="font-body text-[14px] text-af-dark/60">
+                  {formatDateRo(article.publishedAt)}
+                </p>
+                <ShareButtons title={article.title} />
+              </div>
+            </div>
+
+            {/* Right: hero image */}
+            <div className="w-full lg:w-[640px] lg:shrink-0">
+              <div className="relative w-full aspect-[4/3] lg:aspect-[640/420] bg-af-light-gray overflow-hidden">
+                <Image
+                  src={article.imageUrl}
+                  alt={article.title}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 100vw, 640px"
+                  priority
+                />
+              </div>
             </div>
           </div>
-        </Container>
-      </article>
+        </section>
+
+        {/* ── Article content ─────────────────────────────────── */}
+        <section className="px-5 lg:px-16 pb-12 lg:pb-20 max-w-[1440px] mx-auto">
+          <div className="lg:max-w-[800px] lg:ml-0">
+            <div
+              className="
+                font-body text-[16px] lg:text-[18px] leading-[1.6] text-af-dark
+                [&_h2]:font-heading [&_h2]:font-bold [&_h2]:text-[24px] [&_h2]:lg:text-[36px]
+                [&_h2]:leading-[1.3] [&_h2]:text-af-dark [&_h2]:mt-10 [&_h2]:mb-4 [&_h2]:first:mt-0
+                [&_p]:mb-5
+                [&_blockquote]:border-l-[3px] [&_blockquote]:border-aff-red
+                [&_blockquote]:pl-6 [&_blockquote]:my-8 [&_blockquote]:italic
+                [&_blockquote]:text-af-dark/80 [&_blockquote]:font-body
+                [&_strong]:font-semibold [&_strong]:text-af-dark
+              "
+              dangerouslySetInnerHTML={{ __html: article.content }}
+            />
+          </div>
+        </section>
+
+        {/* ── Related news ────────────────────────────────────── */}
+        {related.length > 0 && (
+          <section className="px-5 lg:px-16 pb-16 lg:pb-24 max-w-[1440px] mx-auto border-t border-af-dark/10 pt-10">
+            <h2 className="font-heading font-bold text-[28px] lg:text-[40px] leading-[1.2] text-af-dark mb-8">
+              Mai multe știri
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
+              {related.map(a => (
+                <NewsCard key={a.id} article={a} />
+              ))}
+            </div>
+          </section>
+        )}
+
+      </main>
     </PageWrapper>
   );
 }

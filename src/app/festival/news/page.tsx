@@ -1,33 +1,47 @@
-"use client";
-
-import { PageWrapper, Container } from "@/components/layout";
-import { Breadcrumbs } from "@/components/navigation";
+import { PageWrapper } from "@/components/layout";
 import { NewsCard } from "@/components/cards";
-import { MOCK_NEWS } from "@/lib/api/mock-data";
+import { getNewsArticles } from "@/lib/news";
+import Link from "next/link";
+
+export const metadata = {
+  title: "Știri | Astra Film Festival",
+};
 
 export default function NewsListPage() {
-  // Duplicate mock articles to fill the page
-  const allArticles = [...MOCK_NEWS, ...MOCK_NEWS, ...MOCK_NEWS, ...MOCK_NEWS];
+  const articles = getNewsArticles();
 
   return (
     <PageWrapper brand="aff">
-      <Breadcrumbs items={[
-        { label: "Acasa", href: "/" },
-        { label: "Festival", href: "/festival" },
-        { label: "Stiri" },
-      ]} />
-      <section className="bg-white">
-        <Container className="pt-5 pb-16">
-          <h1 className="font-heading font-bold text-[40px] md:text-[70px] leading-[1.2] text-af-dark mb-10">
-            Stiri
+      <main className="min-h-screen bg-white">
+
+        {/* Breadcrumb */}
+        <div className="px-5 lg:px-16 pt-8 lg:pt-[60px]">
+          <nav className="font-body text-[12px] text-af-dark flex flex-wrap gap-1">
+            <Link href="/" className="hover:underline">AFF</Link>
+            <span className="mx-1">{">"}</span>
+            <Link href="/festival" className="hover:underline">Arhivă</Link>
+            <span className="mx-1">{">"}</span>
+            <span>Știri</span>
+          </nav>
+        </div>
+
+        {/* Heading */}
+        <div className="px-5 lg:px-16 pt-6 lg:pt-8 pb-8 lg:pb-12 max-w-[1440px] mx-auto">
+          <h1 className="font-heading font-bold text-[48px] lg:text-[70px] leading-[1.2] text-af-dark">
+            Știri
           </h1>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
-            {allArticles.map((article, i) => (
-              <NewsCard key={`${article.id}-${i}`} article={article} />
+        </div>
+
+        {/* 3-col grid */}
+        <section className="px-5 lg:px-16 pb-16 lg:pb-24 max-w-[1440px] mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
+            {articles.map(article => (
+              <NewsCard key={article.id} article={article} />
             ))}
           </div>
-        </Container>
-      </section>
+        </section>
+
+      </main>
     </PageWrapper>
   );
 }
