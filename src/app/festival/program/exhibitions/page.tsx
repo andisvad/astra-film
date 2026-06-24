@@ -20,7 +20,7 @@ export default async function ExhibitionsPage() {
       {/* ── Hero ── */}
       <section className="relative w-full h-[280px] md:h-[460px] overflow-hidden flex items-center">
         <Image
-          src="/images/placeholders/placeholder-2.png"
+          src="https://images.unsplash.com/photo-1735605917461-4c1b77a6616f?w=1200&q=80"
           alt=""
           fill
           className="object-cover"
@@ -72,8 +72,8 @@ export default async function ExhibitionsPage() {
       </section>
 
       {/* ── Calendar bar ── */}
-      <div className="bg-white px-5 md:px-16 pb-8 md:pb-16">
-        <div className="max-w-[1440px] mx-auto">
+      <div className="bg-white pb-8 md:pb-16">
+        <div className="max-w-[1440px] mx-auto px-5 md:px-16">
           <ProgramCalendarBar />
         </div>
       </div>

@@ -12,7 +12,7 @@ export function getMockFilm(slug: string): Film {
     country: "United States",
     synopsis:
       "Un portret al iconului cultural boem Philly Abe, un star al cinemaului underground, artista si muziciana punk No Wave, care vorbeste despre spirit contestatar, ireverenta si fragilitate.",
-    posterUrl: "/images/placeholders/poster-1.jpg",
+    posterUrl: "https://images.unsplash.com/photo-1580707221190-bd94d9087b7f?w=400&q=80",
     trailerUrl: "https://www.youtube.com/watch?v=example",
     section: "Competitia Romania",
     tags: ["Competitia Romania", "Voci emergente ale Filmului Documentar"],
@@ -56,7 +56,12 @@ export function getMockRelatedFilms() {
       "Alexander Nanau / Romania / 2019 / 109 min",
       "Andra Tarara / Romania / 2021 / 78 min",
     ][i],
-    posterUrl: `/images/placeholders/poster-${(i % 4) + 1}.jpg`,
+    posterUrl: [
+      "https://images.unsplash.com/photo-1580707221190-bd94d9087b7f?w=400&q=80",
+      "https://images.unsplash.com/photo-1688678004647-945d5aaf91c1?w=400&q=80",
+      "https://images.unsplash.com/photo-1604975701397-6365ccbd028a?w=400&q=80",
+      "https://images.unsplash.com/photo-1635400138431-0bbde4d01484?w=400&q=80",
+    ][i % 4],
   }));
 }
 
@@ -69,7 +74,7 @@ export function getMockEvent(slug: string): Event {
     type: "exhibition",
     description:
       "O calatorie vizuala prin cele mai marcante momente surprinse de cineasti documentaristi din intreaga lume. Expozitia reuneste fotografii de pe platourile de filmare ale productiilor selectate la Astra Film Festival.",
-    imageUrl: "/images/placeholders/hero-festival-lp.jpg",
+    imageUrl: "https://images.unsplash.com/photo-1610614961503-7beb611d1d3f?w=1200&q=80",
     date: "19-26 OCT 2025",
     time: "10:00 - 20:00",
     venue: "Muzeul Astra, Sibiu",

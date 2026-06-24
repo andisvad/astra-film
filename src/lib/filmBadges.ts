@@ -13,10 +13,27 @@ import { ROUTES, AFF_ONLINE_URL } from "@/lib/constants";
 
 /* ── Eventival section IDs (stable, from /api/films/categorization) ─── */
 
-const COMPETITION_IDS  = new Set([22362, 22911, 22366]); // România, Central+Est, Voci emergente
-const DOCSCHOOL_ID     = 22367;
-const DOCSHORT_ID      = 22363;
-const AFF_ONLINE_ID    = 24110;
+const DOCSCHOOL_ID  = 22367;
+const DOCSHORT_ID   = 22363;
+const AFF_ONLINE_ID = 24110;
+
+/** Pinned brand colors per competition section ID — override whatever Eventival returns. */
+const COMPETITION_COLORS: Record<number, string> = {
+  22362: "#D22729",  // Competiția România
+  22911: "#1E90FF",  // Competiția Central și Est-Europeană
+  22366: "#FF9819",  // Voci emergente
+  [DOCSCHOOL_ID]: "#A31A1C",
+  [DOCSHORT_ID]:  "#565252",
+};
+
+/** Maps section ID → ?tab= slug accepted by /program/competition */
+const COMPETITION_TAB: Record<number, string> = {
+  22362: "romania",
+  22911: "est",
+  22366: "voci",
+};
+
+const COMPETITION_IDS = new Set(Object.keys(COMPETITION_COLORS).map(Number));
 
 /** Maps thematic sub-section Eventival ID → URL slug used by /program/thematic/[slug] */
 const THEMATIC_SLUGS: Record<number, string> = {
@@ -44,13 +61,14 @@ const AWARD_KEYWORDS = [
 export type BadgeType = "competition" | "thematic" | "award" | "online";
 
 export interface FilmBadge {
-  type:      BadgeType;
-  label:     string;
-  href:      string;
-  /** Background colour (hex). White text is always used. */
-  color:     string;
+  type:       BadgeType;
+  label:      string;
+  href:       string;
+  color:      string;
+  /** Text colour — defaults to white when omitted. */
+  textColor?: string;
   /** True for external links (UScreen) — adds target="_blank" */
-  external?: boolean;
+  external?:  boolean;
 }
 
 /* ── Builder ────────────────────────────────────────────────────────── */
@@ -70,30 +88,34 @@ export function buildFilmBadges(
     if (seenSectionIds.has(s.id)) continue;
     seenSectionIds.add(s.id);
 
-    if (COMPETITION_IDS.has(s.id)) {
-      badges.push({ type: "competition", label: s.name, href: ROUTES.festival.competition, color: s.color });
-
-    } else if (s.id === DOCSCHOOL_ID) {
-      badges.push({ type: "competition", label: s.name, href: ROUTES.festival.docschool, color: s.color });
-
-    } else if (s.id === DOCSHORT_ID) {
-      badges.push({ type: "competition", label: s.name, href: ROUTES.festival.docshort, color: s.color });
+    const competitionColor = COMPETITION_COLORS[s.id];
+    if (competitionColor !== undefined) {
+      const tab = COMPETITION_TAB[s.id];
+      const href = s.id === DOCSCHOOL_ID
+        ? ROUTES.festival.docschool
+        : s.id === DOCSHORT_ID
+          ? ROUTES.festival.docshort
+          : tab
+            ? `${ROUTES.festival.competition}?tab=${tab}`
+            : ROUTES.festival.competition;
+      badges.push({ type: "competition", label: s.name, href, color: competitionColor });
 
     } else if (THEMATIC_SLUGS[s.id]) {
       badges.push({
         type:  "thematic",
         label: s.name,
         href:  `${ROUTES.festival.thematic}/${THEMATIC_SLUGS[s.id]}`,
-        color: s.color,
+        color: "#231F20",
       });
 
     } else if (s.id === AFF_ONLINE_ID) {
       badges.push({
-        type:     "online",
-        label:    "AF Online",
-        href:     AFF_ONLINE_URL,
-        color:    "#00A896",   // teal — distinct from competition/thematic
-        external: true,
+        type:      "online",
+        label:     "AF Online",
+        href:      AFF_ONLINE_URL,
+        color:     "#231F20",
+        textColor: "#D22729",
+        external:  true,
       });
     }
     // All other sections (AFF Chișinău, parent Thematic, etc.) are silently skipped

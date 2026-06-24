@@ -61,14 +61,15 @@ export default function AboutPage() {
             </div>
           </div>
 
-          {/* Video placeholder */}
-          <div className="relative w-full h-[220px] lg:h-[738px] bg-af-dark overflow-hidden">
-            <div className="absolute inset-0 bg-black/50" />
-            <div className="absolute inset-0 flex items-center justify-center">
-              <div className="size-16 rounded-full border-2 border-white flex items-center justify-center">
-                <PlayIcon className="text-white" size={24} fill={1} />
-              </div>
-            </div>
+          {/* YouTube embed */}
+          <div className="relative w-full aspect-video">
+            <iframe
+              src="https://www.youtube.com/embed/-wYZqVNf9eE"
+              title="Astra Film Festival"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+              className="absolute inset-0 w-full h-full"
+            />
           </div>
 
         </section>

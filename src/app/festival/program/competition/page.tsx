@@ -28,7 +28,7 @@ function CompetitionHero() {
   return (
     <section className="relative w-full h-[400px] md:h-[460px] overflow-hidden flex items-center">
       <Image
-        src="/images/placeholders/placeholder-2.png"
+        src="https://images.unsplash.com/photo-1610614961503-7beb611d1d3f?w=1200&q=80"
         alt=""
         fill
         className="object-cover"

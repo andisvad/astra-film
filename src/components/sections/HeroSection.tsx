@@ -60,7 +60,7 @@ export function HeroSection({ variant = "prefestival", className }: HeroSectionP
             {/* Photo — fills remaining column height */}
             <div className="relative w-full flex-1 min-h-[188px] lg:min-h-0 overflow-hidden">
               <Image
-                src="/images/placeholders/placeholder-1.png"
+                src="https://images.unsplash.com/photo-1619229666372-3c26c399a4cb?w=1200&q=80"
                 alt="Astra Film Festival 2025"
                 fill
                 className="object-cover group-hover:scale-105 transition-transform duration-500"
@@ -80,7 +80,7 @@ export function HeroSection({ variant = "prefestival", className }: HeroSectionP
               <div className="hidden lg:flex h-full">
                 <div className="relative w-[320px] shrink-0 overflow-hidden">
                   <Image
-                    src="/images/placeholders/placeholder-2.png"
+                    src="https://images.unsplash.com/photo-1610614961503-7beb611d1d3f?w=1200&q=80"
                     alt="Astra Film Junior"
                     fill
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
@@ -194,7 +194,7 @@ export function HeroSection({ variant = "prefestival", className }: HeroSectionP
             {/* Photo */}
             <div className="relative flex-1 min-h-[188px] lg:min-h-0 overflow-hidden">
               <Image
-                src="/images/placeholders/placeholder-1.png"
+                src="https://images.unsplash.com/photo-1619229666372-3c26c399a4cb?w=1200&q=80"
                 alt="Astra Film Festival Online 2025"
                 fill
                 className="object-cover group-hover:scale-105 transition-transform duration-500"

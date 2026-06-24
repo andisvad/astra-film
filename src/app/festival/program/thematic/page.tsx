@@ -22,10 +22,10 @@ export const revalidate = 300;
 
 /* ── Placeholder fallbacks (rotated when section has no posters) ─ */
 const PLACEHOLDERS = [
-  "/images/placeholders/placeholder-1.png",
-  "/images/placeholders/placeholder-2.png",
-  "/images/placeholders/placeholder-3.png",
-  "/images/placeholders/placeholder-4.png",
+  "https://images.unsplash.com/photo-1619229666372-3c26c399a4cb?w=1200&q=80",
+  "https://images.unsplash.com/photo-1610614961503-7beb611d1d3f?w=1200&q=80",
+  "https://images.unsplash.com/photo-1607872863060-fb85bd7229c4?w=1200&q=80",
+  "https://images.unsplash.com/photo-1596040078821-9b5f50e71ea5?w=1200&q=80",
 ];
 
 /* ── Hero ─────────────────────────────────────────────────────── */
@@ -33,7 +33,7 @@ function ThematicHero() {
   return (
     <section className="relative w-full h-[280px] md:h-[460px] overflow-hidden flex items-center">
       <Image
-        src="/images/placeholders/placeholder-1.png"
+        src="https://images.unsplash.com/photo-1619229666372-3c26c399a4cb?w=1200&q=80"
         alt=""
         fill
         className="object-cover"

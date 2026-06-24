@@ -5,7 +5,7 @@ import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { Divider, ArrowRightIcon } from "@/components/ui";
 import { FacebookIcon, InstagramIcon, TikTokIcon, YouTubeIcon } from "@/components/ui/icons";
-import { ROUTES, SOCIAL_LINKS } from "@/lib/constants";
+import { ROUTES, SOCIAL_LINKS, INDUSTRY_NEWSLETTER_URL } from "@/lib/constants";
 import svgPaths from "@/lib/svg-paths/svg-hero-footer";
 
 /** Footer AFF logo — horizontal red wordmark (177×30 mobile, 235×40 desktop) */
@@ -111,23 +111,25 @@ export function Footer({ className }: { className?: string }) {
           </div>
         </div>
 
-        {/* Donation — red bg */}
-        <div className="bg-[#d22729] w-full lg:w-[388px] shrink-0 p-8 lg:p-16 flex flex-col gap-5">
+        {/* Industry newsletter — red bg */}
+        <div className="bg-[#d22729] w-full lg:w-[480px] shrink-0 p-8 lg:p-16 flex flex-col gap-5">
           <div className="flex flex-col gap-[10px]">
             <h2 className="font-['Barlow_Semi_Condensed',sans-serif] font-bold text-[36px] lg:text-[40px] leading-[1.2] text-white">
-              Fă o donație
+              Newsletter industrie
             </h2>
             <p className="font-['Barlow',sans-serif] font-normal text-[16px] lg:text-[18px] leading-[1.5] text-white">
-              Mic gest. Mare impact. Ca într-un documentar bun.
+              Proiecte în dezvoltare, sesiuni de pitching, acreditări profesionale — rămâi conectat la industria documentarului.
             </p>
           </div>
           <div className="flex gap-4 items-start">
-            <Link
-              href="/donate"
+            <a
+              href={INDUSTRY_NEWSLETTER_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="flex items-center justify-center px-[30px] py-3 h-[54px] border-[1.5px] border-white text-white font-['Barlow',sans-serif] font-semibold text-[16px] leading-[1.5] whitespace-nowrap hover:bg-white/10 transition-colors"
             >
-              Donează
-            </Link>
+              Abonează-te
+            </a>
             <Link
               href={ROUTES.festival.contact}
               className="flex items-center justify-center px-6 py-3 h-[54px] text-white font-['Barlow',sans-serif] font-semibold text-[16px] leading-[1.5] underline whitespace-nowrap hover:bg-white/10 transition-colors"

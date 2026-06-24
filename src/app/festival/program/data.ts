@@ -78,8 +78,15 @@ function filmSlug(f: EvFilm): string {
   return slugify(`${filmTitle(f)}-${f.id}`);
 }
 
+const POSTER_FALLBACKS = [
+  "https://images.unsplash.com/photo-1580707221190-bd94d9087b7f?w=400&q=80",
+  "https://images.unsplash.com/photo-1688678004647-945d5aaf91c1?w=400&q=80",
+  "https://images.unsplash.com/photo-1604975701397-6365ccbd028a?w=400&q=80",
+  "https://images.unsplash.com/photo-1635400138431-0bbde4d01484?w=400&q=80",
+];
+
 function posterUrl(f: EvFilm): string {
-  return f.poster?.normal ?? `/images/placeholders/poster-${(f.id % 4) + 1}.jpg`;
+  return f.poster?.normal ?? POSTER_FALLBACKS[f.id % 4];
 }
 
 /** Extrage edition_specific_id din slug (ultimul segment numeric) */
@@ -211,7 +218,7 @@ export async function getPackageListItemsWithSection(
     slug:       pkg.slug,
     title:      pkg.title,
     subtitle:   pkg.filmCount > 0 ? `${pkg.filmCount} filme · ${pkg.duration} min` : undefined,
-    posterUrl:  pkg.posterUrl ?? "/images/placeholders/placeholder-1.png",
+    posterUrl:  pkg.posterUrl ?? "https://images.unsplash.com/photo-1619229666372-3c26c399a4cb?w=1200&q=80",
     sectionName,
     href:       `${basePath}/${pkg.slug}`,
   }));
@@ -496,7 +503,7 @@ export async function getDocTalkEvents(): Promise<DocTalkEntry[]> {
   filmDetails.forEach(f => {
     if (!f) return;
     filmMap.set(f.id, {
-      posterUrl: f.poster?.normal ?? `/images/placeholders/poster-${(f.id % 4) + 1}.jpg`,
+      posterUrl: f.poster?.normal ?? POSTER_FALLBACKS[f.id % 4],
       duration:  f.runtime_seconds ? Math.round(f.runtime_seconds / 60) : 0,
       director:  f.relations?.directors?.map(d => `${d.name} ${d.surname}`.trim()).join(", ") || "",
       country:   f.countries?.map(c => c.name).join(", ") || "",
@@ -991,7 +998,7 @@ export async function getPackageDetail(slug: string): Promise<PackageDetailData 
         f.countries?.map(c => c.name).join(", "),
         f.completion_year,
       ].filter(Boolean).join(" / "),
-      posterUrl: f.poster?.normal ?? `/images/placeholders/poster-${(f.id % 4) + 1}.jpg`,
+      posterUrl: f.poster?.normal ?? POSTER_FALLBACKS[f.id % 4],
       duration:  rts,
     };
   });
@@ -1085,7 +1092,7 @@ function mapPackageToCalendarEvent(
 
   // Poster din materials_files
   const posterFile = pkg.materials_files?.find(f => f.type === "Poster");
-  const posterUrl  = posterFile?.file ?? "/images/placeholders/poster-1.jpg";
+  const posterUrl  = posterFile?.file ?? "https://images.unsplash.com/photo-1580707221190-bd94d9087b7f?w=400&q=80";
 
   // Filmele componente sunt în film_package.films
   const filmIds = pkg.film_package?.films?.map(f => f.id) ?? [];
@@ -1305,7 +1312,7 @@ function mapEvEventToCalendarEvent(
   const title      = ev.name_local || ev.name || `Event #${ev.id}`;
   const venueName  = venueMap[ev.venue?.id] ?? ev.venue?.name ?? "—";
   const posterFile = ev.materials_files?.find(f => f.type === "Poster");
-  const posterUrl  = posterFile?.file ?? "/images/placeholders/poster-1.jpg";
+  const posterUrl  = posterFile?.file ?? "https://images.unsplash.com/photo-1580707221190-bd94d9087b7f?w=400&q=80";
   const relatedFilm = ev.relations?.films?.[0];
   const associatedFilmSlug = relatedFilm ? filmSlugMap.get(relatedFilm.id) : undefined;
 

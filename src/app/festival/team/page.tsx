@@ -3,8 +3,8 @@ import { PageWrapper } from "@/components/layout";
 import { getTeamMembers } from "@/lib/eventival";
 import type { EvPerson } from "@/lib/eventival";
 
+
 export const dynamic = "force-dynamic";
-export const revalidate = 3600;
 
 export const metadata = {
   title: "Echipa festivalului | Astra Film Festival",
@@ -61,7 +61,7 @@ export default async function TeamPage() {
     <PageWrapper brand="aff">
       <main className="min-h-screen bg-white">
 
-        <div className="px-5 lg:px-16 pt-8 lg:pt-[60px]">
+        <div className="max-w-[1440px] mx-auto px-5 lg:px-16 pt-8 lg:pt-[60px]">
           <p className="font-body text-[12px] text-af-dark">AFF &gt; Echipa festivalului</p>
         </div>
 

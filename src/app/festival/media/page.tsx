@@ -6,7 +6,7 @@ import { Breadcrumbs } from "@/components/navigation";
 
 const MOCK_IMAGES = Array.from({ length: 24 }, (_, i) => ({
   id: `img-${i}`,
-  src: `/images/placeholders/gallery-${(i % 4) + 1}.jpg`,
+  src: ["https://images.unsplash.com/photo-1619229666372-3c26c399a4cb?w=800&q=80","https://images.unsplash.com/photo-1610614961503-7beb611d1d3f?w=800&q=80","https://images.unsplash.com/photo-1607872863060-fb85bd7229c4?w=800&q=80","https://images.unsplash.com/photo-1596040078821-9b5f50e71ea5?w=800&q=80"][i % 4],
   alt: `Astra Film Festival foto ${i + 1}`,
 }));
 

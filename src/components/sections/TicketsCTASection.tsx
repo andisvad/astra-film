@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowActionIcon } from "@/components/ui";
-import { ROUTES } from "@/lib/constants";
+import { ROUTES, FESTIVAL_PHASE } from "@/lib/constants";
 
 interface TicketsCTASectionProps {
   /** Section headline */
@@ -28,10 +28,12 @@ interface TicketsCTASectionProps {
 export function TicketsCTASection({
   title = "Ia-ți abonament și descoperă Astra Film Festival",
   description = "Astra Film Festival înseamnă peste 100 de documentare din toată lumea, întâlniri cu regizori, discuții care continuă după proiecții. E locul unde vezi ce contează și înțelegi mai mult.",
-  backgroundImage = "/images/placeholders/placeholder-2.png",
+  backgroundImage = "https://images.unsplash.com/photo-1610614961503-7beb611d1d3f?w=1200&q=80",
   ticketsHref,
   ctaLabel = "Bilete și abonamente",
 }: TicketsCTASectionProps) {
+  if (FESTIVAL_PHASE !== "live") return null;
+
   return (
     <section className="relative w-full overflow-hidden">
       <Image

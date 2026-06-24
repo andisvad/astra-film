@@ -43,7 +43,7 @@ export default function DocStudentHubPage() {
             </div>
             <div className="relative w-full md:w-[400px] aspect-[4/3] overflow-hidden bg-af-light-gray shrink-0">
               <Image
-                src="/images/placeholders/hero-junior.jpg"
+                src="https://images.unsplash.com/photo-1686605053487-914dcf0389d7?w=1200&q=80"
                 alt="Doc Student Hub"
                 fill
                 className="object-cover"

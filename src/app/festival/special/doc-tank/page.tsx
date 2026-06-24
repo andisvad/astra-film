@@ -41,7 +41,7 @@ export default function DocTankPage() {
             </div>
             <div className="relative w-full md:w-[400px] aspect-[4/3] overflow-hidden bg-af-light-gray shrink-0">
               <Image
-                src="/images/placeholders/hero-festival.jpg"
+                src="https://images.unsplash.com/photo-1553101497-d1cd9d74660b?w=1200&q=80"
                 alt="DocTank"
                 fill
                 className="object-cover"

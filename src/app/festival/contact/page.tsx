@@ -122,7 +122,7 @@ export default function ContactPage() {
             <div className="hidden lg:block flex-1 min-w-0 h-[734px] bg-af-light-gray relative overflow-hidden">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/images/placeholders/contact-photo.jpg"
+                src="https://images.unsplash.com/photo-1627931539006-d5c4677e05ea?w=800&q=80"
                 alt="Astra Film Festival contact"
                 className="absolute inset-0 w-full h-full object-cover"
               />

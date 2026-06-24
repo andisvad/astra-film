@@ -128,8 +128,8 @@ export function CompetitionFiltersClient({ films, initialTab = "toate" }: Props)
       />
 
       {/* ── "Vezi tot programul" bar ───────────────────────────── */}
-      <div className="bg-white px-5 md:px-16 pb-8 md:pb-16">
-        <div className="max-w-[1440px] mx-auto">
+      <div className="bg-white pb-8 md:pb-16">
+        <div className="max-w-[1440px] mx-auto px-5 md:px-16">
           <ProgramCalendarBar />
         </div>
       </div>

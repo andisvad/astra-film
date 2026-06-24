@@ -1,0 +1,35 @@
+/* Astra Film Festival 2025 — Design Tokens */
+:root {
+  --aff-red: #D22729;
+  --afj-orange: #FF9819;
+  --af-dark: #231F20;
+  --af-white: #FFFFFF;
+  --af-light-gray: #F4F2F2;
+  --af-text-muted: rgba(0, 0, 0, 0.6);
+  --page-padding-desktop: 64px;
+  --page-padding-mobile: 20px;
+  --container-max: 1312px;
+  --navbar-height-desktop: 82px;
+  --navbar-height-mobile: 64px;
+  --card-border: 1.5px solid #231F20;
+}
+
+/* Utility classes matching Figma design tokens */
+.text-h1 { font-family: "Barlow Semi Condensed", sans-serif; font-weight: 700; font-size: 40px; line-height: 1.2; }
+.text-h2 { font-family: "Barlow Semi Condensed", sans-serif; font-weight: 700; font-size: 30px; line-height: 1.4; }
+.text-h3 { font-family: "Barlow Semi Condensed", sans-serif; font-weight: 700; font-size: 24px; line-height: 1.4; }
+.text-body { font-family: "Barlow", sans-serif; font-weight: 400; font-size: 16px; line-height: 1.5; }
+.text-body-lg { font-family: "Barlow", sans-serif; font-weight: 400; font-size: 18px; line-height: 1.5; }
+.text-link { font-family: "Barlow", sans-serif; font-weight: 600; font-size: 16px; line-height: 1.5; }
+.text-small { font-family: "Barlow", sans-serif; font-weight: 600; font-size: 14px; line-height: 1.5; }
+.text-caption { font-family: "Barlow", sans-serif; font-weight: 400; font-size: 12px; line-height: 1.5; }
+.text-meta { font-family: "Roboto", sans-serif; font-weight: 400; font-size: 14px; line-height: 1.5; }
+
+/* Tailwind custom color classes (add to tailwind config or use inline) */
+.bg-aff-red { background-color: var(--aff-red); }
+.bg-afj-orange { background-color: var(--afj-orange); }
+.bg-af-dark { background-color: var(--af-dark); }
+.bg-af-light-gray { background-color: var(--af-light-gray); }
+.text-aff-red { color: var(--aff-red); }
+.text-afj-orange { color: var(--afj-orange); }
+.text-af-dark { color: var(--af-dark); }

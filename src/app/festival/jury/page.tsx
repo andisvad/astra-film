@@ -3,35 +3,35 @@ import { PageWrapper } from "@/components/layout";
 import { getJuryMembers } from "@/lib/eventival";
 import type { EvPerson } from "@/lib/eventival";
 
+
 export const dynamic = "force-dynamic";
-export const revalidate = 3600;
 
 export const metadata = {
   title: "Juriul ediției | Astra Film Festival",
 };
 
 const JURY_SECTION_ORDER = [
-  "Romania Competition",
-  "Eastern European Competition",
-  "New Voices Competition",
-  "DocSchool Competition",
+  "Competiția România",
+  "Competiția central și est-europeană",
+  "Competiția Voci emergente",
+  "Competiția studențească",
   "Docshort competition",
 ];
 
 const SECTION_LABELS: Record<string, string> = {
-  "Romania Competition":           "Competiția România",
-  "Eastern European Competition":  "Competiția Central și Est-Europeană",
-  "New Voices Competition":        "Voci emergente ale Filmului Documentar",
-  "DocSchool Competition":         "DocSchool",
-  "Docshort competition":          "DocShort",
+  "Competiția România":                    "Competiția România",
+  "Competiția central și est-europeană":   "Competiția Central și Est-Europeană",
+  "Competiția Voci emergente":             "Voci emergente ale Filmului Documentar",
+  "Competiția studențească":               "DocSchool",
+  "Docshort competition":                  "DocShort",
 };
 
 const SECTION_COLORS: Record<string, string> = {
-  "Romania Competition":           "#D22729",
-  "Eastern European Competition":  "#1E90FF",
-  "New Voices Competition":        "#FF9819",
-  "DocSchool Competition":         "#A31A1C",
-  "Docshort competition":          "#565252",
+  "Competiția România":                    "#D22729",
+  "Competiția central și est-europeană":   "#1E90FF",
+  "Competiția Voci emergente":             "#FF9819",
+  "Competiția studențească":               "#A31A1C",
+  "Docshort competition":                  "#565252",
 };
 
 export default async function JuryPage() {
@@ -59,7 +59,7 @@ export default async function JuryPage() {
     <PageWrapper brand="aff">
       <main className="min-h-screen bg-white">
 
-        <div className="px-5 lg:px-16 pt-8 lg:pt-[60px]">
+        <div className="max-w-[1440px] mx-auto px-5 lg:px-16 pt-8 lg:pt-[60px]">
           <p className="font-body text-[12px] text-af-dark">AFF &gt; Juriul ediției</p>
         </div>
 

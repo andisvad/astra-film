@@ -33,7 +33,13 @@ function posterUrl(film: EvFilm): string {
   // Fallback: caută în materials_files un fișier de tip "Poster"
   const poster = film.materials_files?.find(f => f.type === "Poster");
   if (poster) return poster.file;
-  return `/images/placeholders/poster-${(film.id % 4) + 1}.jpg`;
+  const POSTER_FALLBACKS = [
+    "https://images.unsplash.com/photo-1580707221190-bd94d9087b7f?w=400&q=80",
+    "https://images.unsplash.com/photo-1688678004647-945d5aaf91c1?w=400&q=80",
+    "https://images.unsplash.com/photo-1604975701397-6365ccbd028a?w=400&q=80",
+    "https://images.unsplash.com/photo-1635400138431-0bbde4d01484?w=400&q=80",
+  ];
+  return POSTER_FALLBACKS[film.id % 4];
 }
 
 /** Stills din materials_files */
@@ -178,7 +184,7 @@ const SECTION_COLOR_FALLBACKS: Record<string, string> = {
   "eastern europe":               "#AF9AD6",
   "europa de est":                "#AF9AD6",
   "romania":                      "#92EBA5",
-  "docschool":                    "#231F20",
+  "docschool":                    "#A31A1C",
   "aff online":                   "#231F20",
 };
 const DEFAULT_SECTION_COLOR = "#D22729";
@@ -267,7 +273,7 @@ const FALLBACK_SECTION_COLORS: Record<string, string> = {
   "new voices":     "#6dbcde",
   "eastern europe": "#af9ad6",
   "romania":        "#92eba5",
-  "docschool":      "#231F20",
+  "docschool":      "#A31A1C",
   "aff online":     "#231F20",
   "default":        "#231F20",
 };

@@ -12,7 +12,12 @@ import { getPackageDetail, getPackageListItems } from "@/app/festival/program/da
 import { getFilmPackages } from "@/lib/eventival";
 import { SECTION_IDS } from "@/app/festival/data";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
+
+export async function generateStaticParams() {
+  const packages = await getFilmPackages({ sectionIds: [SECTION_IDS.DOCSHORT] });
+  return packages.map(p => ({ slug: `pachet-${p.id}` }));
+}
 
 function formatDateShort(dateStr: string) {
   const d = new Date(`${dateStr}T12:00:00`);
@@ -40,7 +45,7 @@ export default async function DocShortPackagePage({
     <main className="min-h-screen bg-white">
 
       {/* ── Breadcrumbs ──────────────────────────────────────────── */}
-      <div className="px-5 md:px-16 pt-8 md:pt-[60px]">
+      <div className="max-w-[1440px] mx-auto px-5 md:px-16 pt-8 md:pt-[60px]">
         <nav className="text-[12px] font-['Barlow'] text-[#231F20] flex flex-wrap gap-1">
           <Link href="/" className="hover:underline">AFF</Link>
           <span className="mx-1">{">"}</span>
@@ -53,7 +58,7 @@ export default async function DocShortPackagePage({
       </div>
 
       {/* ── Movie Title / Header ─────────────────────────────────── */}
-      <section className="flex flex-col md:flex-row gap-8 md:gap-20 items-start md:items-center pb-10 md:pb-16 pt-5 px-5 md:px-16 w-full">
+      <section className="max-w-[1440px] mx-auto flex flex-col md:flex-row gap-8 md:gap-20 items-start md:items-center pb-10 md:pb-16 pt-5 px-5 md:px-16">
         {/* Package poster */}
         <div className="w-full md:flex-shrink-0 md:w-[480px] h-[300px] md:h-[640px] relative overflow-hidden bg-[#F4F2F2]">
           {data.posterUrl ? (
@@ -92,7 +97,7 @@ export default async function DocShortPackagePage({
       </section>
 
       {/* ── Proiecții pachet de filme ────────────────────────────── */}
-      <section className="flex flex-col md:flex-row gap-6 md:gap-12 items-start pb-10 md:pb-16 pt-5 px-5 md:px-16">
+      <section className="max-w-[1440px] mx-auto flex flex-col md:flex-row gap-6 md:gap-12 items-start pb-10 md:pb-16 pt-5 px-5 md:px-16">
         <div className="flex-1 min-w-0">
           <h2 className="text-[24px] md:text-[48px] font-bold font-['Barlow_Semi_Condensed'] leading-[1.2] text-[#231F20]">
             Proiecții pachet de filme
@@ -157,7 +162,7 @@ export default async function DocShortPackagePage({
       </section>
 
       {/* ── Filme incluse în pachet ──────────────────────────────── */}
-      <section className="flex flex-col md:flex-row gap-8 md:gap-20 items-start pb-10 md:pb-16 pt-5 px-5 md:px-16">
+      <section className="max-w-[1440px] mx-auto flex flex-col md:flex-row gap-8 md:gap-20 items-start pb-10 md:pb-16 pt-5 px-5 md:px-16">
         <div className="flex-1 min-w-0">
           <h2 className="text-[24px] md:text-[48px] font-bold font-['Barlow_Semi_Condensed'] leading-none text-[#231F20] md:w-[338px]">
             Filme incluse în pachet
@@ -199,7 +204,7 @@ export default async function DocShortPackagePage({
 
       {/* ── Alte pachete de filme ─────────────────────────────────── */}
       {related.length > 0 && (
-        <section className="px-5 md:px-16 pb-10 md:pb-16 pt-5">
+        <section className="max-w-[1440px] mx-auto px-5 md:px-16 pb-10 md:pb-16 pt-5">
           <div className="flex flex-wrap gap-4 md:gap-8 items-baseline mb-6 md:mb-8">
             <h2 className="text-[24px] md:text-[48px] font-bold font-['Barlow_Semi_Condensed'] leading-[1.4] text-[#231F20]">
               Alte pachete de filme

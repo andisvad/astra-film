@@ -8,10 +8,14 @@ import {
   type ReactNode,
 } from "react";
 import type { FestivalPhase } from "@/lib/types";
+import { FESTIVAL_PHASE } from "@/lib/constants";
 
 interface FestivalState {
   phase: FestivalPhase;
   setPhase: (phase: FestivalPhase) => void;
+  isPreFestival: boolean;
+  isLive: boolean;
+  isPostFestival: boolean;
   festivalYear: number;
   festivalDates: string;
 }
@@ -19,19 +23,21 @@ interface FestivalState {
 const FestivalContext = createContext<FestivalState | null>(null);
 
 const STORAGE_KEY = "aff-festival-phase";
+const VALID_PHASES: FestivalPhase[] = ["prefestival", "live", "postfestival"];
 
 export function FestivalProvider({ children }: { children: ReactNode }) {
-  const [phase, setPhaseState] = useState<FestivalPhase>("prefestival");
+  const [phase, setPhaseState] = useState<FestivalPhase>(FESTIVAL_PHASE);
 
-  // Hydrate from localStorage after first render (avoids SSR mismatch)
+  // Dev override via localStorage — lets the PhaseSwitcher preview each phase locally.
+  // In production, FESTIVAL_PHASE in constants.ts is the source of truth.
   useEffect(() => {
     try {
       const stored = localStorage.getItem(STORAGE_KEY) as FestivalPhase | null;
-      if (stored === "prefestival" || stored === "live") {
+      if (stored && VALID_PHASES.includes(stored)) {
         setPhaseState(stored);
       }
     } catch {
-      // localStorage unavailable (private mode, etc.) — use default
+      // localStorage unavailable — use constant default
     }
   }, []);
 
@@ -49,6 +55,9 @@ export function FestivalProvider({ children }: { children: ReactNode }) {
       value={{
         phase,
         setPhase,
+        isPreFestival: phase === "prefestival",
+        isLive: phase === "live",
+        isPostFestival: phase === "postfestival",
         festivalYear: 2025,
         festivalDates: "19-26 OCT 2025",
       }}

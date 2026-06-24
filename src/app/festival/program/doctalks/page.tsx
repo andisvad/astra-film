@@ -39,7 +39,7 @@ export default async function DocTalksPage() {
       </section>
 
       {/* ── Intro text + video ───────────────────────────────────── */}
-      <section className="max-w-[1312px] mx-auto px-5 md:px-16 py-10 md:py-16 flex flex-col lg:flex-row gap-8 lg:gap-[34px] items-start">
+      <section className="max-w-[1440px] mx-auto px-5 md:px-16 py-10 md:py-16 flex flex-col lg:flex-row gap-8 lg:gap-[34px] items-start">
         <div className="flex-1 min-w-0">
           <h2 className="text-[28px] lg:text-[48px] font-bold font-['Barlow_Semi_Condensed'] leading-[1.2] text-[#231F20] mb-4 lg:mb-6">
             Un film. O temă care persistă. O sală care nu se ridică imediat.
@@ -65,7 +65,7 @@ export default async function DocTalksPage() {
       </section>
 
       {/* ── Grid DocTalks ────────────────────────────────────────── */}
-      <section className="max-w-[1312px] mx-auto px-5 md:px-16 pb-10 md:pb-16">
+      <section className="max-w-[1440px] mx-auto px-5 md:px-16 pb-10 md:pb-16">
         {talks.length === 0 ? (
           <p className="text-gray-400 py-8">Niciun DocTalk disponibil momentan.</p>
         ) : (
@@ -117,8 +117,8 @@ export default async function DocTalksPage() {
       </section>
 
       {/* ── "Vezi tot programul" bar ──────────────────────────── */}
-      <div className="bg-white px-5 md:px-16 pb-8 md:pb-16">
-        <div className="max-w-[1440px] mx-auto">
+      <div className="bg-white pb-8 md:pb-16">
+        <div className="max-w-[1440px] mx-auto px-5 md:px-16">
           <ProgramCalendarBar />
         </div>
       </div>

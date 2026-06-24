@@ -28,8 +28,8 @@ export function FilmBadges({ film, className }: FilmBadgesProps) {
           key={`${badge.type}-${i}`}
           href={badge.href}
           {...(badge.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-          className="inline-flex items-center px-3 py-[5px] text-[13px] font-body font-semibold text-white leading-none whitespace-nowrap hover:opacity-80 transition-opacity"
-          style={{ backgroundColor: badge.color }}
+          className="inline-flex items-center px-3 py-[5px] text-[13px] font-body font-semibold leading-none whitespace-nowrap hover:opacity-80 transition-opacity"
+          style={{ backgroundColor: badge.color, color: badge.textColor ?? "#fff" }}
         >
           {badge.label}
           {badge.external && (

@@ -23,7 +23,7 @@ const NEWS_DATA: NewsArticle[] = [
       <h2>Concluzie</h2>
       <p>Astra Film Festival 2025 promite să fie o ediție specială, cu o selecție diversă de producții documentare din întreaga lume și o serie de evenimente conexe dedicate publicului și profesioniștilor din industrie.</p>
     `,
-    imageUrl: "/images/placeholders/news-1.jpg",
+    imageUrl: "https://images.unsplash.com/photo-1585829365295-ab7cd400c167?w=800&q=80",
     tag: "Festival",
     publishedAt: "2025-01-12",
   },
@@ -44,7 +44,7 @@ const NEWS_DATA: NewsArticle[] = [
       <h2>Detalii practice</h2>
       <p>Proiecția are loc marți, 25 martie 2025, ora 19:00, la Astra Film Cinema din Sibiu. Intrarea este liberă în limita locurilor disponibile.</p>
     `,
-    imageUrl: "/images/placeholders/news-2.jpg",
+    imageUrl: "https://images.unsplash.com/photo-1723723467478-eb4667116137?w=800&q=80",
     tag: "Proiecție specială",
     publishedAt: "2025-01-12",
   },
@@ -61,7 +61,7 @@ const NEWS_DATA: NewsArticle[] = [
       <h2>Concluzie</h2>
       <p>Aceste parteneriate reflectă încrederea pe care comunitatea culturală și media o acordă Astra Film Festival și contribuie la amplificarea impactului festivalului atât la nivel național cât și internațional.</p>
     `,
-    imageUrl: "/images/placeholders/news-1.jpg",
+    imageUrl: "https://images.unsplash.com/photo-1619229666372-3c26c399a4cb?w=800&q=80",
     tag: "Parteneri",
     publishedAt: "2025-01-12",
   },
@@ -78,7 +78,7 @@ const NEWS_DATA: NewsArticle[] = [
       <h2>Concluzie</h2>
       <p>Selecția completă va fi anunțată la finalul lunii septembrie 2025. Festivalul va include proiecții în competiție, secțiuni speciale și proiecții extraconcurs.</p>
     `,
-    imageUrl: "/images/placeholders/news-2.jpg",
+    imageUrl: "https://images.unsplash.com/photo-1610614961503-7beb611d1d3f?w=800&q=80",
     tag: "Selecție",
     publishedAt: "2025-01-12",
   },
@@ -95,7 +95,7 @@ const NEWS_DATA: NewsArticle[] = [
       <h2>Concluzie</h2>
       <p>Detalii complete despre identitatea invitatului special vor fi anunțate în luna septembrie 2025. Masterclass-ul va fi deschis publicului larg, cu acreditare gratuită.</p>
     `,
-    imageUrl: "/images/placeholders/news-1.jpg",
+    imageUrl: "https://images.unsplash.com/photo-1607872863060-fb85bd7229c4?w=800&q=80",
     tag: "Invitați",
     publishedAt: "2025-01-12",
   },
@@ -112,7 +112,7 @@ const NEWS_DATA: NewsArticle[] = [
       <h2>Concluzie</h2>
       <p>Înscrierile pentru DocStudentHub 2025 se deschid în luna august. Locurile sunt limitate, participarea este gratuită pentru studenții înmatriculați în programe de film și media.</p>
     `,
-    imageUrl: "/images/placeholders/news-2.jpg",
+    imageUrl: "https://images.unsplash.com/photo-1596040078821-9b5f50e71ea5?w=800&q=80",
     tag: "DocStudentHub",
     publishedAt: "2025-01-12",
   },

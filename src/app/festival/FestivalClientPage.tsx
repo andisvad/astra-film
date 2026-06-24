@@ -41,33 +41,38 @@ const FESTIVAL_LIVE_NAV = [
   { label: "Bilete", href: ROUTES.festival.tickets },
 ];
 
+const POST_FESTIVAL_NAV = [
+  { label: "Câștigători 2025", href: ROUTES.festival.awards },
+  { label: "Edițiile trecute", href: ROUTES.festival.archive },
+];
+
 /* ─────────────────────────────────────────────
    Hero slide data per phase
 ───────────────────────────────────────────── */
 const PRE_FESTIVAL_SLIDES = [
   {
-    imageUrl: "/images/placeholders/placeholder-1.png",
+    imageUrl: "https://images.unsplash.com/photo-1619229666372-3c26c399a4cb?w=1200&q=80",
     imageAlt: "Astra Film Festival 2025",
     title: "S-au deschis înscrierile pentru Astra Film Festival 2025.",
     body: "Festivalul Internațional de Film Documentar Astra Film de la Sibiu a deschis sesiunea de înscrieri pentru ediția 2025.",
     ctaHref: ROUTES.festival.root,
   },
   {
-    imageUrl: "/images/placeholders/placeholder-2.png",
+    imageUrl: "https://images.unsplash.com/photo-1610614961503-7beb611d1d3f?w=1200&q=80",
     imageAlt: "Astra Film Festival — DocTalks",
     title: "DocTalks: poveștile din spatele camerelor.",
     body: "Conversații cu cineaști, regizori și producători din întreaga lume.",
     ctaHref: ROUTES.festival.doctalks,
   },
   {
-    imageUrl: "/images/placeholders/placeholder-3.png",
+    imageUrl: "https://images.unsplash.com/photo-1607872863060-fb85bd7229c4?w=1200&q=80",
     imageAlt: "Astra Film Festival — Secțiuni tematice",
     title: "Privește lumea din toate unghiurile.",
     body: "Secțiunile tematice ale ediției 2025 — climate, identitate, reziliență.",
     ctaHref: ROUTES.festival.thematic,
   },
   {
-    imageUrl: "/images/placeholders/placeholder-4.png",
+    imageUrl: "https://images.unsplash.com/photo-1596040078821-9b5f50e71ea5?w=1200&q=80",
     imageAlt: "Astra Film Festival — Voluntari",
     title: "Hai în echipa din spatele ecranului.",
     body: "Înscrie-te ca voluntar și fă parte din echipa Astra Film.",
@@ -77,32 +82,56 @@ const PRE_FESTIVAL_SLIDES = [
 
 const FESTIVAL_LIVE_SLIDES = [
   {
-    imageUrl: "/images/placeholders/placeholder-1.png",
+    imageUrl: "https://images.unsplash.com/photo-1619229666372-3c26c399a4cb?w=1200&q=80",
     imageAlt: "Astra Film Festival 2025",
     title: "Aici încep poveștile adevărate.",
     body: "19-26 Octombrie 2025, Sibiu. Documentare care schimbă perspective.",
     ctaHref: ROUTES.festival.calendar,
   },
   {
-    imageUrl: "/images/placeholders/placeholder-2.png",
+    imageUrl: "https://images.unsplash.com/photo-1610614961503-7beb611d1d3f?w=1200&q=80",
     imageAlt: "Astra Film Festival — Program",
     title: "Programul complet al festivalului.",
     body: "Filme, DocTalks, concerte și expoziții — tot ce aduce ediția 2025.",
     ctaHref: ROUTES.festival.program,
   },
   {
-    imageUrl: "/images/placeholders/placeholder-3.png",
+    imageUrl: "https://images.unsplash.com/photo-1607872863060-fb85bd7229c4?w=1200&q=80",
     imageAlt: "Astra Film Festival — Secțiuni tematice",
     title: "Privește lumea din toate unghiurile.",
     body: "Secțiunile tematice ale ediției 2025.",
     ctaHref: ROUTES.festival.thematic,
   },
   {
-    imageUrl: "/images/placeholders/placeholder-4.png",
+    imageUrl: "https://images.unsplash.com/photo-1596040078821-9b5f50e71ea5?w=1200&q=80",
     imageAlt: "Astra Film Festival — Bilete",
     title: "Ia-ți biletul pentru Astra Film Festival.",
     body: "Abonamente și bilete individuale disponibile acum.",
     ctaHref: ROUTES.festival.tickets,
+  },
+];
+
+const POST_FESTIVAL_SLIDES = [
+  {
+    imageUrl: "https://images.unsplash.com/photo-1619229666372-3c26c399a4cb?w=1200&q=80",
+    imageAlt: "Astra Film Festival 2025",
+    title: "Ediția 32 s-a încheiat. Mulțumim!",
+    body: "Peste 100 de documentare, sute de momente memorabile. Descoperă câștigătorii ediției 2025.",
+    ctaHref: ROUTES.festival.awards,
+  },
+  {
+    imageUrl: "https://images.unsplash.com/photo-1610614961503-7beb611d1d3f?w=1200&q=80",
+    imageAlt: "Astra Film Festival — Arhivă",
+    title: "Explorează ediția 32 în arhivă.",
+    body: "Toate filmele, evenimentele și premiile ediției 2025 rămân disponibile în arhivă.",
+    ctaHref: ROUTES.festival.archive,
+  },
+  {
+    imageUrl: "https://images.unsplash.com/photo-1607872863060-fb85bd7229c4?w=1200&q=80",
+    imageAlt: "Astra Film Festival — Newsletter",
+    title: "Ne revedem la ediția 33.",
+    body: "Înscrie-te la newsletter pentru a fi primul care primește noutăți despre ediția 2026.",
+    ctaHref: ROUTES.festival.root,
   },
 ];
 
@@ -201,31 +230,42 @@ function FilmEventCard({
    PAGE
 ═══════════════════════════════════════════════════════════════ */
 export default function FestivalClientPage({ data }: { data: FestivalPageData }) {
-  const { phase } = useFestival();
-  const isFestival = phase === "live";
+  const { isPreFestival, isLive, isPostFestival } = useFestival();
+
+  const navLinks = isLive
+    ? FESTIVAL_LIVE_NAV
+    : isPostFestival
+    ? POST_FESTIVAL_NAV
+    : PRE_FESTIVAL_NAV;
+
+  const slides = isLive
+    ? FESTIVAL_LIVE_SLIDES
+    : isPostFestival
+    ? POST_FESTIVAL_SLIDES
+    : PRE_FESTIVAL_SLIDES;
 
   return (
-    <PageWrapper
-      brand="aff"
-      navLinks={isFestival ? FESTIVAL_LIVE_NAV : PRE_FESTIVAL_NAV}
-    >
+    <PageWrapper brand="aff" navLinks={navLinks}>
 
       {/* ══════════════════════════════════════════════
           HERO CAROUSEL
           ══════════════════════════════════════════════ */}
-      <HeroCarouselSection
-        slides={isFestival ? FESTIVAL_LIVE_SLIDES : PRE_FESTIVAL_SLIDES}
-      />
+      <HeroCarouselSection slides={slides} />
 
       {/* ══════════════════════════════════════════════
           PRE-FESTIVAL ONLY SECTIONS
           ══════════════════════════════════════════════ */}
-      {!isFestival && <PreFestivalSections />}
+      {isPreFestival && <PreFestivalSections />}
 
       {/* ══════════════════════════════════════════════
           FESTIVAL-LIVE ONLY SECTIONS
           ══════════════════════════════════════════════ */}
-      {isFestival && <FestivalLiveSections data={data} />}
+      {isLive && <FestivalLiveSections data={data} />}
+
+      {/* ══════════════════════════════════════════════
+          POST-FESTIVAL: awards CTA + archive links
+          ══════════════════════════════════════════════ */}
+      {isPostFestival && <PostFestivalSections />}
 
       {/* ══════════════════════════════════════════════
           SHARED: Știri + Galerie
@@ -243,6 +283,65 @@ export default function FestivalClientPage({ data }: { data: FestivalPageData })
         images={MOCK_GALLERY}
       />
     </PageWrapper>
+  );
+}
+
+/* ══════════════════════════════════════════════════════════════
+   POST-FESTIVAL SECTIONS
+═══════════════════════════════════════════════════════════════ */
+function PostFestivalSections() {
+  return (
+    <section className="bg-white">
+      <div className="max-w-[1440px] mx-auto px-5 lg:px-16 py-16 lg:py-24">
+
+        {/* Awards CTA */}
+        <div className="flex flex-col lg:flex-row gap-8 lg:gap-16 items-start lg:items-center mb-12 lg:mb-20">
+          <div className="flex-1">
+            <p className="font-heading font-bold text-[13px] tracking-[0.15em] text-aff-red uppercase mb-3">
+              Ediția 32 · 2025
+            </p>
+            <h2 className="font-heading font-bold text-[36px] lg:text-[52px] leading-[1.15] text-af-dark mb-5">
+              Câștigătorii ediției 32
+            </h2>
+            <p className="font-body text-[16px] lg:text-[18px] text-af-dark/70 max-w-[480px]">
+              Descoperă filmele și creatorii premiați la cea de-a 32-a ediție a Astra Film Festival.
+            </p>
+          </div>
+          <Link
+            href={ROUTES.festival.awards}
+            className="flex items-center justify-between bg-aff-red w-full lg:w-[360px] px-8 py-5 gap-4 hover:opacity-90 transition-opacity shrink-0"
+          >
+            <span className="font-heading font-bold text-[24px] leading-[1.2] text-white">
+              Vezi premiile
+            </span>
+            <ArrowActionIcon className="text-white w-6 shrink-0" />
+          </Link>
+        </div>
+
+        {/* Quick links row */}
+        <div className="flex flex-col lg:flex-row gap-4">
+          <Link
+            href={ROUTES.festival.program}
+            className="flex items-center justify-between flex-1 border-[1.5px] border-af-dark px-6 py-5 hover:bg-af-light-gray transition-colors"
+          >
+            <span className="font-heading font-bold text-[20px] lg:text-[24px] leading-[1.2] text-af-dark">
+              Toate filmele ediției 32
+            </span>
+            <ArrowActionIcon className="text-af-dark w-6 shrink-0" />
+          </Link>
+          <Link
+            href={ROUTES.festival.archive}
+            className="flex items-center justify-between flex-1 border-[1.5px] border-af-dark px-6 py-5 hover:bg-af-light-gray transition-colors"
+          >
+            <span className="font-heading font-bold text-[20px] lg:text-[24px] leading-[1.2] text-af-dark">
+              Arhiva edițiilor
+            </span>
+            <ArrowActionIcon className="text-af-dark w-6 shrink-0" />
+          </Link>
+        </div>
+
+      </div>
+    </section>
   );
 }
 
@@ -340,7 +439,7 @@ function FestivalLiveSections({ data }: { data: FestivalPageData }) {
       <DocTalksSection films={data.doctalksFilms} />
       <ThematicConcertsSection />
       <CompetitionSection />
-      <TicketsCTASection backgroundImage="/images/placeholders/placeholder-3.png" />
+      <TicketsCTASection backgroundImage="https://images.unsplash.com/photo-1607872863060-fb85bd7229c4?w=1200&q=80" />
       <ParteneriJuriuSection />
     </>
   );
@@ -413,7 +512,7 @@ function DocTalksSection({ films }: { films: CompetitionFilmCard[] }) {
       {/* Background photo overlay */}
       <div className="absolute inset-0">
         <Image
-          src="/images/placeholders/placeholder-2.png"
+          src="https://images.unsplash.com/photo-1610614961503-7beb611d1d3f?w=1200&q=80"
           alt=""
           fill
           className="object-cover opacity-50"
@@ -546,7 +645,7 @@ function ThematicConcertsSection() {
           {/* Image — full width on mobile, fixed 640px on desktop */}
           <div className="relative w-full h-[120px] lg:w-[640px] lg:h-full shrink-0 overflow-hidden">
             <Image
-              src="/images/placeholders/placeholder-3.png"
+              src="https://images.unsplash.com/photo-1607872863060-fb85bd7229c4?w=1200&q=80"
               alt="Secțiuni tematice"
               fill
               className="object-cover group-hover:scale-105 transition-transform duration-500"
@@ -574,8 +673,8 @@ function ThematicConcertsSection() {
         {/* Concerte + Expoziții — image TOP on mobile, image LEFT on desktop */}
         <div className="flex gap-[24px] lg:gap-[32px]">
           {[
-            { label: "Concerte", href: ROUTES.festival.concerts, img: "/images/placeholders/placeholder-2.png", desc: "Un film și o discuție care dezvăluie privirea și viziunea din spatele poveștilor sale." },
-            { label: "Expoziții", href: ROUTES.festival.exhibitions, img: "/images/placeholders/placeholder-4.png", desc: "Un film și o discuție care dezvăluie privirea și viziunea din spatele poveștilor sale." },
+            { label: "Concerte", href: ROUTES.festival.concerts, img: "https://images.unsplash.com/photo-1610614961503-7beb611d1d3f?w=1200&q=80", desc: "Un film și o discuție care dezvăluie privirea și viziunea din spatele poveștilor sale." },
+            { label: "Expoziții", href: ROUTES.festival.exhibitions, img: "https://images.unsplash.com/photo-1596040078821-9b5f50e71ea5?w=1200&q=80", desc: "Un film și o discuție care dezvăluie privirea și viziunea din spatele poveștilor sale." },
           ].map(({ label, href, img, desc }) => (
             <Link
               key={label}
@@ -653,7 +752,7 @@ function CompetitionSection() {
 
               {/* Competiția România */}
               <Link
-                href={ROUTES.festival.competition}
+                href={`${ROUTES.festival.competition}?tab=romania`}
                 className="group bg-aff-red flex flex-col gap-[20px] items-start p-[24px] lg:p-[48px] hover:opacity-95 transition-opacity lg:h-[260px]"
               >
                 <div className="flex flex-col gap-[12px] text-white w-full">
@@ -673,7 +772,7 @@ function CompetitionSection() {
               {/* DocSchool + DocShort — 2-col sub-row */}
               <div className="flex gap-[24px] lg:gap-[32px] items-stretch">
                 <Link
-                  href={ROUTES.festival.competition}
+                  href={ROUTES.festival.docschool}
                   className="group flex-1 flex flex-col gap-[20px] items-start p-[24px] lg:p-[48px] min-w-0 hover:opacity-95 transition-opacity lg:h-[260px]"
                   style={{ backgroundColor: "#A31A1C" }}
                 >
@@ -690,7 +789,7 @@ function CompetitionSection() {
                   </div>
                 </Link>
                 <Link
-                  href={ROUTES.festival.competition}
+                  href={ROUTES.festival.docshort}
                   className="group flex-1 flex flex-col gap-[20px] items-start p-[24px] lg:p-[48px] min-w-0 hover:opacity-95 transition-opacity lg:h-[260px]"
                   style={{ backgroundColor: "#565252" }}
                 >
@@ -731,7 +830,7 @@ function CompetitionSection() {
 
               {/* Competiția Central și Est-Europeană */}
               <Link
-                href={ROUTES.festival.competition}
+                href={`${ROUTES.festival.competition}?tab=est`}
                 className="group flex flex-col gap-[20px] items-start p-[24px] lg:p-[48px] hover:opacity-95 transition-opacity lg:h-[320px]"
                 style={{ backgroundColor: "#1E90FF" }}
               >
@@ -750,7 +849,7 @@ function CompetitionSection() {
 
               {/* Voci emergente */}
               <Link
-                href={ROUTES.festival.competition}
+                href={`${ROUTES.festival.competition}?tab=voci`}
                 className="group flex flex-col gap-[20px] items-start p-[24px] lg:p-[48px] hover:opacity-95 transition-opacity lg:h-[320px]"
                 style={{ backgroundColor: "#FF9819" }}
               >

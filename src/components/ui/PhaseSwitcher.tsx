@@ -57,6 +57,20 @@ export function PhaseSwitcher() {
       >
         Festival Live
       </button>
+
+      {/* Post-festival pill */}
+      <button
+        onClick={() => setPhase("postfestival")}
+        aria-pressed={phase === "postfestival"}
+        className={cn(
+          "px-4 py-[10px] transition-colors duration-150 whitespace-nowrap",
+          phase === "postfestival"
+            ? "bg-white/20 text-white"
+            : "text-white/50 hover:text-white"
+        )}
+      >
+        Postfestival
+      </button>
     </div>
   );
 }

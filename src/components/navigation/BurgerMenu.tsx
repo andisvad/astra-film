@@ -4,9 +4,10 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { CloseIcon } from "@/components/ui/icons";
-import { LogoAFF, LogoAFJ } from "@/components/brand";
+import { LogoAFF, LogoAFJ, LogoAFD } from "@/components/brand";
 import { useNavigation } from "@/context/NavigationContext";
-import { ROUTES } from "@/lib/constants";
+import { useFestival } from "@/context/FestivalContext";
+import { ROUTES, BRAND_LIVE } from "@/lib/constants";
 
 /**
  * BurgerMenu — Figma:
@@ -113,45 +114,111 @@ const BOTTOM_LINKS = [
   { label: "Setări cookies", href: "/cookies" },
 ];
 
-/* ─── AFF link tree (shared between desktop col 1+2 on mobile) ─── */
+/* ─── AFF link tree (mobile) — phase-aware ─── */
 function AffLinks({ onClick }: { onClick: () => void }) {
+  const { isPreFestival, isLive } = useFestival();
   return (
     <>
-      <NavHeader href={ROUTES.festival.calendar}    label="Program"                  onClick={onClick} />
-      <NavHeader href={ROUTES.festival.doctalks}    label="DocTalks"                 onClick={onClick} />
-      <NavHeader href={ROUTES.festival.thematic}    label="Secțiuni tematice"        onClick={onClick} />
-      <SubGroup>
-        <NavSub href={`${ROUTES.festival.thematic}/femeie-mam-cu-ce-pre`}                        label="Femeie/Mamă - Cu ce preț?"                       onClick={onClick} />
-        <NavSub href={`${ROUTES.festival.thematic}/occident-o-privire-critic`}                   label="#occident - o privire critică"                    onClick={onClick} />
-        <NavSub href={`${ROUTES.festival.thematic}/dictaturi-ghid-de-supravie-uire`}             label="Dictaturi - ghid de supraviețuire"                onClick={onClick} />
-        <NavSub href={`${ROUTES.festival.thematic}/pe-ambele-p-r-i-ale-frontului-s-ngeros`}     label="Pe ambele părți ale frontului sângeros"           onClick={onClick} />
-        <NavSub href={`${ROUTES.festival.thematic}/masculinitatea-n-criz`}                       label="Masculinitatea în criză"                          onClick={onClick} />
-        <NavSub href={`${ROUTES.festival.thematic}/arta-ca-unealt-de-autoexplorare-i-vindecare`} label="Arta ca unealtă de autoexplorare și vindecare"   onClick={onClick} />
-        <NavSub href={`${ROUTES.festival.thematic}/neo-fascism-online-i-offline`}                label="Neo-fascism Online și Offline"                    onClick={onClick} />
-        <NavSub href={`${ROUTES.festival.thematic}/cum-devii-adult-cum-devii-p-rinte`}           label="Cum devii adult, cum devii părinte"               onClick={onClick} />
-        <NavSub href={`${ROUTES.festival.thematic}/c-nd-presa-devine-o-fabric-de-tiri-false`}    label="Când presa devine o fabrică de știri false"       onClick={onClick} />
-        <NavSub href={`${ROUTES.festival.thematic}/vie-ile-noastre-online`}                      label="Viețile noastre online"                           onClick={onClick} />
-        <NavSub href={`${ROUTES.festival.thematic}/weekend-film-pentru-familie`}                 label="Weekend film pentru familie"                      onClick={onClick} />
-      </SubGroup>
-      <NavHeader href={ROUTES.festival.competition} label="Secțiuni competiționale"  onClick={onClick} />
-      <SubGroup>
-        <NavSub href={`${ROUTES.festival.competition}?tab=romania`}   label="Competiția România"                        onClick={onClick} />
-        <NavSub href={`${ROUTES.festival.competition}?tab=est`}       label="Competiția Central și Est-Europeană"       onClick={onClick} />
-        <NavSub href={`${ROUTES.festival.competition}?tab=voci`}      label="Voci emergente ale Filmului Documentar"    onClick={onClick} />
-        <NavSub href={`${ROUTES.festival.competition}?tab=docschool`} label="DocSchool"                                 onClick={onClick} />
-        <NavSub href={`${ROUTES.festival.competition}?tab=docshort`}  label="DocShort"                                  onClick={onClick} />
-      </SubGroup>
-      <NavHeader href={ROUTES.festival.docTank}       label="DocTank"               onClick={onClick} />
-      <NavHeader href={ROUTES.festival.docStudentHub} label="DocStudentHub"         onClick={onClick} />
-      <NavHeader href={ROUTES.festival.tickets}       label="Bilete și abonamente"  onClick={onClick} />
+      {!isPreFestival && (
+        <>
+          <NavHeader href={ROUTES.festival.calendar}    label="Program"                  onClick={onClick} />
+          <NavHeader href={ROUTES.festival.doctalks}    label="DocTalks"                 onClick={onClick} />
+          <NavHeader href={ROUTES.festival.thematic}    label="Secțiuni tematice"        onClick={onClick} />
+          <SubGroup>
+            <NavSub href={`${ROUTES.festival.thematic}/femeie-mam-cu-ce-pre`}                        label="Femeie/Mamă - Cu ce preț?"                       onClick={onClick} />
+            <NavSub href={`${ROUTES.festival.thematic}/occident-o-privire-critic`}                   label="#occident - o privire critică"                    onClick={onClick} />
+            <NavSub href={`${ROUTES.festival.thematic}/dictaturi-ghid-de-supravie-uire`}             label="Dictaturi - ghid de supraviețuire"                onClick={onClick} />
+            <NavSub href={`${ROUTES.festival.thematic}/pe-ambele-p-r-i-ale-frontului-s-ngeros`}     label="Pe ambele părți ale frontului sângeros"           onClick={onClick} />
+            <NavSub href={`${ROUTES.festival.thematic}/masculinitatea-n-criz`}                       label="Masculinitatea în criză"                          onClick={onClick} />
+            <NavSub href={`${ROUTES.festival.thematic}/arta-ca-unealt-de-autoexplorare-i-vindecare`} label="Arta ca unealtă de autoexplorare și vindecare"   onClick={onClick} />
+            <NavSub href={`${ROUTES.festival.thematic}/neo-fascism-online-i-offline`}                label="Neo-fascism Online și Offline"                    onClick={onClick} />
+            <NavSub href={`${ROUTES.festival.thematic}/cum-devii-adult-cum-devii-p-rinte`}           label="Cum devii adult, cum devii părinte"               onClick={onClick} />
+            <NavSub href={`${ROUTES.festival.thematic}/c-nd-presa-devine-o-fabric-de-tiri-false`}    label="Când presa devine o fabrică de știri false"       onClick={onClick} />
+            <NavSub href={`${ROUTES.festival.thematic}/vie-ile-noastre-online`}                      label="Viețile noastre online"                           onClick={onClick} />
+            <NavSub href={`${ROUTES.festival.thematic}/weekend-film-pentru-familie`}                 label="Weekend film pentru familie"                      onClick={onClick} />
+          </SubGroup>
+          <NavHeader href={ROUTES.festival.competition} label="Secțiuni competiționale"  onClick={onClick} />
+          <SubGroup>
+            <NavSub href={`${ROUTES.festival.competition}?tab=romania`}   label="Competiția România"                        onClick={onClick} />
+            <NavSub href={`${ROUTES.festival.competition}?tab=est`}       label="Competiția Central și Est-Europeană"       onClick={onClick} />
+            <NavSub href={`${ROUTES.festival.competition}?tab=voci`}      label="Voci emergente ale Filmului Documentar"    onClick={onClick} />
+            <NavSub href={`${ROUTES.festival.competition}?tab=docschool`} label="DocSchool"                                 onClick={onClick} />
+            <NavSub href={`${ROUTES.festival.competition}?tab=docshort`}  label="DocShort"                                  onClick={onClick} />
+          </SubGroup>
+          <NavHeader href={ROUTES.festival.docTank}       label="DocTank"               onClick={onClick} />
+          <NavHeader href={ROUTES.festival.docStudentHub} label="DocStudentHub"         onClick={onClick} />
+        </>
+      )}
+      {isLive && (
+        <NavHeader href={ROUTES.festival.tickets} label="Bilete și abonamente" onClick={onClick} />
+      )}
       <div className="h-[4px]" />
-      <NavSub href={ROUTES.festival.jury}    label="Juriu"                      onClick={onClick} />
-      <NavSub href={ROUTES.festival.awards}  label="Premii"                     onClick={onClick} />
+      {!isPreFestival && (
+        <>
+          <NavSub href={ROUTES.festival.jury}   label="Juriu"  onClick={onClick} />
+          <NavSub href={ROUTES.festival.awards} label="Premii" onClick={onClick} />
+        </>
+      )}
       <NavSub href={ROUTES.festival.team}    label="Echipa festivalului"        onClick={onClick} />
       <NavSub href={ROUTES.festival.media}   label="Galerie media"              onClick={onClick} />
       <NavSub href={ROUTES.festival.news}    label="Știri"                      onClick={onClick} />
       <NavSub href={ROUTES.festival.about}   label="Despre Astra Film Festival" onClick={onClick} />
       <NavSub href={ROUTES.festival.archive} label="Arhivă"                     onClick={onClick} />
+    </>
+  );
+}
+
+/* ─── AFF Chișinău logo block ─── */
+function ChisinauLogoBlock({ onClick }: { onClick: () => void }) {
+  return (
+    <Link
+      href="/chisinau"
+      onClick={onClick}
+      aria-label="AFF Chișinău"
+      className="bg-[#1E90FF] inline-flex items-center gap-4 px-5 py-3 self-start hover:opacity-70 transition-opacity"
+    >
+      <LogoAFF size="full" className="[&_path]:fill-white" />
+      <div className="flex flex-col text-[11px] leading-[1.3] text-white font-heading font-bold whitespace-nowrap">
+        <span>10–15 NOV 2025</span>
+        <span>CHIȘINĂU</span>
+      </div>
+    </Link>
+  );
+}
+
+/* ─── Astra Dome logo block ─── */
+function DomeLogoBlock({ onClick }: { onClick: () => void }) {
+  return (
+    <Link
+      href="/dome"
+      onClick={onClick}
+      aria-label="Astra Dome"
+      className="bg-[#D62AF9] inline-flex items-center gap-4 px-5 py-4 self-start hover:opacity-70 transition-opacity"
+    >
+      <LogoAFD size="full" />
+    </Link>
+  );
+}
+
+/* ─── AFF Chișinău link tree ─── */
+function ChisinauLinks({ onClick }: { onClick: () => void }) {
+  return (
+    <>
+      <NavHeader href="/chisinau/program"  label="Program"    onClick={onClick} />
+      <NavHeader href="/chisinau/program"  label="Filme"      onClick={onClick} />
+      <NavHeader href="/chisinau"          label="Evenimente" onClick={onClick} />
+      <NavHeader href="/chisinau/tickets"  label="Bilete"     onClick={onClick} />
+    </>
+  );
+}
+
+/* ─── Astra Dome link tree ─── */
+function DomeLinks({ onClick }: { onClick: () => void }) {
+  return (
+    <>
+      <NavHeader href="/dome/program" label="Program" onClick={onClick} />
+      <NavHeader href="/dome/program" label="Filme"   onClick={onClick} />
+      <NavHeader href="/dome/tickets" label="Bilete"  onClick={onClick} />
     </>
   );
 }
@@ -183,6 +250,7 @@ function AfjLinks({ onClick }: { onClick: () => void }) {
 /* ─── Main component ─── */
 export function BurgerMenu() {
   const { isBurgerOpen, closeBurger } = useNavigation();
+  const { isPreFestival, isLive } = useFestival();
   const overlayRef = useRef<HTMLDivElement>(null);
 
   // Close on Escape; lock body scroll while open
@@ -264,45 +332,61 @@ export function BurgerMenu() {
           {/* ── Top nav row ── */}
           <div className="flex items-start">
 
-            {/* AFF col 1: logo + Program / DocTalks / Secțiuni tematice */}
-            <div className="w-[263px] shrink-0 pl-[40px] py-[46px] flex flex-col gap-[6px]">
-              <AffLogoBlock onClick={closeBurger} showMeta={false} />
-              <div className="pt-[20px] flex flex-col gap-[10px]">
-                <NavHeader href={ROUTES.festival.calendar} label="Program"           onClick={closeBurger} />
-                <NavHeader href={ROUTES.festival.doctalks} label="DocTalks"          onClick={closeBurger} />
-                <NavHeader href={ROUTES.festival.thematic} label="Secțiuni tematice" onClick={closeBurger} />
-                <SubGroup>
-                  <NavSub href={`${ROUTES.festival.thematic}/femeie-mam-cu-ce-pre`}                        label="Femeie/Mamă - Cu ce preț?"                      onClick={closeBurger} />
-                  <NavSub href={`${ROUTES.festival.thematic}/occident-o-privire-critic`}                   label="#occident - o privire critică"                   onClick={closeBurger} />
-                  <NavSub href={`${ROUTES.festival.thematic}/dictaturi-ghid-de-supravie-uire`}             label="Dictaturi - ghid de supraviețuire"               onClick={closeBurger} />
-                  <NavSub href={`${ROUTES.festival.thematic}/pe-ambele-p-r-i-ale-frontului-s-ngeros`}     label="Pe ambele părți ale frontului sângeros"          onClick={closeBurger} />
-                  <NavSub href={`${ROUTES.festival.thematic}/masculinitatea-n-criz`}                       label="Masculinitatea în criză"                         onClick={closeBurger} />
-                  <NavSub href={`${ROUTES.festival.thematic}/arta-ca-unealt-de-autoexplorare-i-vindecare`} label="Arta ca unealtă de autoexplorare și vindecare"  onClick={closeBurger} />
-                  <NavSub href={`${ROUTES.festival.thematic}/neo-fascism-online-i-offline`}                label="Neo-fascism Online și Offline"                   onClick={closeBurger} />
-                  <NavSub href={`${ROUTES.festival.thematic}/cum-devii-adult-cum-devii-p-rinte`}           label="Cum devii adult, cum devii părinte"              onClick={closeBurger} />
-                  <NavSub href={`${ROUTES.festival.thematic}/c-nd-presa-devine-o-fabric-de-tiri-false`}    label="Când presa devine o fabrică de știri false"      onClick={closeBurger} />
-                  <NavSub href={`${ROUTES.festival.thematic}/vie-ile-noastre-online`}                      label="Viețile noastre online"                          onClick={closeBurger} />
-                  <NavSub href={`${ROUTES.festival.thematic}/weekend-film-pentru-familie`}                 label="Weekend film pentru familie"                     onClick={closeBurger} />
-                </SubGroup>
+            {/* AFF col 1: logo + Program / DocTalks / Secțiuni tematice (hidden in pre-festival) */}
+            {!isPreFestival && (
+              <div className="w-[263px] shrink-0 pl-[40px] py-[46px] flex flex-col gap-[6px]">
+                <AffLogoBlock onClick={closeBurger} showMeta={false} />
+                <div className="pt-[20px] flex flex-col gap-[10px]">
+                  <NavHeader href={ROUTES.festival.calendar} label="Program"           onClick={closeBurger} />
+                  <NavHeader href={ROUTES.festival.doctalks} label="DocTalks"          onClick={closeBurger} />
+                  <NavHeader href={ROUTES.festival.thematic} label="Secțiuni tematice" onClick={closeBurger} />
+                  <SubGroup>
+                    <NavSub href={`${ROUTES.festival.thematic}/femeie-mam-cu-ce-pre`}                        label="Femeie/Mamă - Cu ce preț?"                      onClick={closeBurger} />
+                    <NavSub href={`${ROUTES.festival.thematic}/occident-o-privire-critic`}                   label="#occident - o privire critică"                   onClick={closeBurger} />
+                    <NavSub href={`${ROUTES.festival.thematic}/dictaturi-ghid-de-supravie-uire`}             label="Dictaturi - ghid de supraviețuire"               onClick={closeBurger} />
+                    <NavSub href={`${ROUTES.festival.thematic}/pe-ambele-p-r-i-ale-frontului-s-ngeros`}     label="Pe ambele părți ale frontului sângeros"          onClick={closeBurger} />
+                    <NavSub href={`${ROUTES.festival.thematic}/masculinitatea-n-criz`}                       label="Masculinitatea în criză"                         onClick={closeBurger} />
+                    <NavSub href={`${ROUTES.festival.thematic}/arta-ca-unealt-de-autoexplorare-i-vindecare`} label="Arta ca unealtă de autoexplorare și vindecare"  onClick={closeBurger} />
+                    <NavSub href={`${ROUTES.festival.thematic}/neo-fascism-online-i-offline`}                label="Neo-fascism Online și Offline"                   onClick={closeBurger} />
+                    <NavSub href={`${ROUTES.festival.thematic}/cum-devii-adult-cum-devii-p-rinte`}           label="Cum devii adult, cum devii părinte"              onClick={closeBurger} />
+                    <NavSub href={`${ROUTES.festival.thematic}/c-nd-presa-devine-o-fabric-de-tiri-false`}    label="Când presa devine o fabrică de știri false"      onClick={closeBurger} />
+                    <NavSub href={`${ROUTES.festival.thematic}/vie-ile-noastre-online`}                      label="Viețile noastre online"                          onClick={closeBurger} />
+                    <NavSub href={`${ROUTES.festival.thematic}/weekend-film-pentru-familie`}                 label="Weekend film pentru familie"                     onClick={closeBurger} />
+                  </SubGroup>
+                </div>
               </div>
-            </div>
+            )}
 
             {/* AFF col 2: Secțiuni competiționale → Bilete + secondary links */}
             <div className="w-[391px] shrink-0 pl-[40px] py-[46px] flex flex-col gap-[10px]">
-              <NavHeader href={ROUTES.festival.competition} label="Secțiuni competiționale" onClick={closeBurger} />
-              <SubGroup>
-                <NavSub href={`${ROUTES.festival.competition}?tab=romania`}   label="Competiția România"                      onClick={closeBurger} />
-                <NavSub href={`${ROUTES.festival.competition}?tab=est`}       label="Competiția Central și Est-Europeană"     onClick={closeBurger} />
-                <NavSub href={`${ROUTES.festival.competition}?tab=voci`}      label="Voci emergente ale Filmului Documentar"  onClick={closeBurger} />
-                <NavSub href={`${ROUTES.festival.competition}?tab=docschool`} label="DocSchool"                               onClick={closeBurger} />
-                <NavSub href={`${ROUTES.festival.competition}?tab=docshort`}  label="DocShort"                                onClick={closeBurger} />
-              </SubGroup>
-              <NavHeader href={ROUTES.festival.docTank}       label="DocTank"              onClick={closeBurger} />
-              <NavHeader href={ROUTES.festival.docStudentHub} label="DocStudentHub"        onClick={closeBurger} />
-              <NavHeader href={ROUTES.festival.tickets}       label="Bilete și abonamente" onClick={closeBurger} />
+              {!isPreFestival && (
+                <>
+                  <NavHeader href={ROUTES.festival.competition} label="Secțiuni competiționale" onClick={closeBurger} />
+                  <SubGroup>
+                    <NavSub href={`${ROUTES.festival.competition}?tab=romania`}   label="Competiția România"                      onClick={closeBurger} />
+                    <NavSub href={`${ROUTES.festival.competition}?tab=est`}       label="Competiția Central și Est-Europeană"     onClick={closeBurger} />
+                    <NavSub href={`${ROUTES.festival.competition}?tab=voci`}      label="Voci emergente ale Filmului Documentar"  onClick={closeBurger} />
+                    <NavSub href={`${ROUTES.festival.competition}?tab=docschool`} label="DocSchool"                               onClick={closeBurger} />
+                    <NavSub href={`${ROUTES.festival.competition}?tab=docshort`}  label="DocShort"                                onClick={closeBurger} />
+                  </SubGroup>
+                  <NavHeader href={ROUTES.festival.docTank}       label="DocTank"              onClick={closeBurger} />
+                  <NavHeader href={ROUTES.festival.docStudentHub} label="DocStudentHub"        onClick={closeBurger} />
+                </>
+              )}
+              {isLive && (
+                <NavHeader href={ROUTES.festival.tickets} label="Bilete și abonamente" onClick={closeBurger} />
+              )}
+              {isPreFestival && (
+                /* In pre-festival, col 2 shows only the AFF logo + secondary links */
+                <AffLogoBlock onClick={closeBurger} showMeta={false} />
+              )}
               <div className="h-[20px]" />
-              <NavSub href={ROUTES.festival.jury}    label="Juriu"                      onClick={closeBurger} />
-              <NavSub href={ROUTES.festival.awards}  label="Premii"                     onClick={closeBurger} />
+              {!isPreFestival && (
+                <>
+                  <NavSub href={ROUTES.festival.jury}   label="Juriu"  onClick={closeBurger} />
+                  <NavSub href={ROUTES.festival.awards} label="Premii" onClick={closeBurger} />
+                </>
+              )}
               <NavSub href={ROUTES.festival.team}    label="Echipa festivalului"        onClick={closeBurger} />
               <NavSub href={ROUTES.festival.media}   label="Galerie media"              onClick={closeBurger} />
               <NavSub href={ROUTES.festival.news}    label="Știri"                      onClick={closeBurger} />
@@ -317,6 +401,26 @@ export function BurgerMenu() {
                 <AfjLinks onClick={closeBurger} />
               </div>
             </div>
+
+            {/* AFF Chișinău col — hidden until BRAND_LIVE.chisinau = true */}
+            {BRAND_LIVE.chisinau && (
+              <div className="flex-1 min-w-0 px-[40px] py-[46px] flex flex-col gap-[6px]">
+                <ChisinauLogoBlock onClick={closeBurger} />
+                <div className="pt-[20px] flex flex-col gap-[10px]">
+                  <ChisinauLinks onClick={closeBurger} />
+                </div>
+              </div>
+            )}
+
+            {/* Astra Dome col — hidden until BRAND_LIVE.dome = true */}
+            {BRAND_LIVE.dome && (
+              <div className="flex-1 min-w-0 px-[40px] py-[46px] flex flex-col gap-[6px]">
+                <DomeLogoBlock onClick={closeBurger} />
+                <div className="pt-[20px] flex flex-col gap-[10px]">
+                  <DomeLinks onClick={closeBurger} />
+                </div>
+              </div>
+            )}
 
             {/* Language switcher — pr-[82px] reserves space for the absolute close button */}
             <div className="shrink-0 pt-[32px] pr-[92px] whitespace-nowrap">
@@ -368,6 +472,32 @@ export function BurgerMenu() {
 
           {/* Divider */}
           <div className="bg-af-dark h-[2px] w-[64px] shrink-0" />
+
+          {/* AFF Chișinău section — hidden until BRAND_LIVE.chisinau = true */}
+          {BRAND_LIVE.chisinau && (
+            <>
+              <div className="flex flex-col gap-[6px]">
+                <ChisinauLogoBlock onClick={closeBurger} />
+                <div className="pt-[20px] flex flex-col gap-[10px]">
+                  <ChisinauLinks onClick={closeBurger} />
+                </div>
+              </div>
+              <div className="bg-af-dark h-[2px] w-[64px] shrink-0" />
+            </>
+          )}
+
+          {/* Astra Dome section — hidden until BRAND_LIVE.dome = true */}
+          {BRAND_LIVE.dome && (
+            <>
+              <div className="flex flex-col gap-[6px]">
+                <DomeLogoBlock onClick={closeBurger} />
+                <div className="pt-[20px] flex flex-col gap-[10px]">
+                  <DomeLinks onClick={closeBurger} />
+                </div>
+              </div>
+              <div className="bg-af-dark h-[2px] w-[64px] shrink-0" />
+            </>
+          )}
 
           {/* General / utility links */}
           <div className="flex flex-col gap-[14px] pb-8">

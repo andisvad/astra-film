@@ -65,10 +65,16 @@ export function NavigationProvider({
   );
 }
 
-export function useNavigation() {
-  const ctx = useContext(NavigationContext);
-  if (!ctx) {
-    throw new Error("useNavigation must be used within a NavigationProvider");
-  }
-  return ctx;
+const DEFAULT_NAV: NavigationState = {
+  activeBrand: "af",
+  navVariant: "af-v0",
+  isBurgerOpen: false,
+  openBurger: () => {},
+  closeBurger: () => {},
+  toggleBurger: () => {},
+  setActiveBrand: () => {},
+};
+
+export function useNavigation(): NavigationState {
+  return useContext(NavigationContext) ?? DEFAULT_NAV;
 }

@@ -41,7 +41,7 @@ export default function FilmBookingPage({
                   {/* Poster */}
                   <div className="relative w-[160px] md:w-[200px] shrink-0 aspect-[3/4] overflow-hidden bg-af-dark/10">
                     <Image
-                      src="/images/placeholders/poster-1.jpg"
+                      src="https://images.unsplash.com/photo-1580707221190-bd94d9087b7f?w=400&q=80"
                       alt="Film poster"
                       fill
                       className="object-cover"

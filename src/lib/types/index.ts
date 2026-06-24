@@ -6,7 +6,7 @@
 export type Brand = "af" | "aff" | "afj";
 
 /** Festival operational phase */
-export type FestivalPhase = "prefestival" | "live";
+export type FestivalPhase = "prefestival" | "live" | "postfestival";
 
 /** Brand color mapping */
 export const BRAND_COLORS: Record<Brand, string> = {

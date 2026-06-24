@@ -26,8 +26,8 @@ export default async function DocSchoolPage() {
     <main className="min-h-screen bg-white">
 
       {/* ── Title card ───────────────────────────────────────────── */}
-      <section className="bg-[#A31A1C] px-5 md:px-12 pt-12 md:pt-20 pb-8 md:pb-12">
-        <div className="max-w-[1312px] mx-auto">
+      <section className="bg-[#A31A1C] pt-12 md:pt-20 pb-8 md:pb-12">
+        <div className="max-w-[1440px] mx-auto px-5 md:px-16">
           {/* Breadcrumb */}
           <nav className="text-[12px] font-['Barlow'] text-white/70 flex flex-wrap gap-1 mb-6 md:mb-8">
             <Link href="/" className="hover:text-white transition-colors">Acasă</Link>
@@ -48,7 +48,7 @@ export default async function DocSchoolPage() {
       </section>
 
       {/* ── Package grid ─────────────────────────────────────────── */}
-      <section className="max-w-[1312px] mx-auto px-5 md:px-16 py-10 md:py-16">
+      <section className="max-w-[1440px] mx-auto px-5 md:px-16 py-10 md:py-16">
         {packages.length === 0 ? (
           <p className="text-gray-400">Niciun pachet disponibil momentan.</p>
         ) : (
@@ -83,7 +83,7 @@ export default async function DocSchoolPage() {
 
                 {/* Info */}
                 <div>
-                  <h2 className="text-[16px] md:text-[24px] font-bold font-['Barlow_Semi_Condensed'] leading-[1.2] text-[#231F20] group-hover:text-[#A31A1C] transition-colors">
+                  <h2 className="text-[16px] md:text-[24px] font-bold font-['Barlow_Semi_Condensed'] leading-[1.2] text-[#231F20] group-hover:text-[#D22729] transition-colors">
                     {pkg.title}
                   </h2>
                   {pkg.date && (

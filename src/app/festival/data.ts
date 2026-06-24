@@ -146,8 +146,15 @@ function directorString(f: EvFilm): string {
     .join(", ") ?? "";
 }
 
+const POSTER_FALLBACKS = [
+  "https://images.unsplash.com/photo-1580707221190-bd94d9087b7f?w=400&q=80",
+  "https://images.unsplash.com/photo-1688678004647-945d5aaf91c1?w=400&q=80",
+  "https://images.unsplash.com/photo-1604975701397-6365ccbd028a?w=400&q=80",
+  "https://images.unsplash.com/photo-1635400138431-0bbde4d01484?w=400&q=80",
+];
+
 function posterUrl(f: EvFilm): string {
-  return f.poster?.normal ?? `/images/placeholders/poster-${(f.id % 4) + 1}.jpg`;
+  return f.poster?.normal ?? POSTER_FALLBACKS[f.id % 4];
 }
 
 function filmSlug(f: EvFilm): string {

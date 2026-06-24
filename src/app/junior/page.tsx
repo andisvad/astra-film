@@ -47,7 +47,7 @@ export default function JuniorPage() {
               </div>
               <div className="relative w-full h-[200px] md:h-[340px] overflow-hidden">
                 <Image
-                  src="/images/placeholders/hero-junior.jpg"
+                  src="https://images.unsplash.com/photo-1686605053487-914dcf0389d7?w=1200&q=80"
                   alt="Astra Film Junior 2025"
                   fill
                   className="object-cover group-hover:scale-105 transition-transform duration-500"

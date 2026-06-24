@@ -43,7 +43,7 @@ export default function CartPage() {
                     {/* Film poster thumbnail */}
                     <div className="relative w-[80px] h-[107px] shrink-0 overflow-hidden bg-af-light-gray">
                       <Image
-                        src="/images/placeholders/poster-1.jpg"
+                        src="https://images.unsplash.com/photo-1580707221190-bd94d9087b7f?w=400&q=80"
                         alt={item.title}
                         fill
                         className="object-cover"

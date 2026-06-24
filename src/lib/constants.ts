@@ -47,10 +47,41 @@ export const ROUTES = {
     astraDome: "/junior/astra-dome",
     tickets: "/junior/tickets",
   },
+  chisinau: {
+    root: "/chisinau",
+    program: "/chisinau/program",
+    film: (slug: string) => `/chisinau/film/${slug}`,
+    tickets: "/chisinau/tickets",
+  },
+  dome: {
+    root: "/dome",
+    program: "/dome/program",
+    film: (slug: string) => `/dome/film/${slug}`,
+    tickets: "/dome/tickets",
+  },
   tickets: {
     film: (slug: string) => `/tickets/${slug}`,
     cart: "/tickets/cart",
   },
+} as const;
+
+/**
+ * Festival phase — the single production toggle.
+ * Flip this when the festival transitions between states:
+ *   "prefestival"  → teaser homepage, program/tickets/jury/awards hidden
+ *   "live"         → full site, all sections active
+ *   "postfestival" → tickets hidden, program read-only, awards highlighted
+ */
+export const FESTIVAL_PHASE: "prefestival" | "live" | "postfestival" = "live";
+
+/**
+ * Brand visibility flags — set to true when that edition goes live.
+ * Controls the navbar band and burger menu section for each sub-brand.
+ */
+export const BRAND_LIVE = {
+  chisinau: false,
+  dome:     false,
+  affOnline: false,
 } as const;
 
 /**
@@ -59,6 +90,12 @@ export const ROUTES = {
  * Update this to the per-film URL pattern when UScreen provides one.
  */
 export const AFF_ONLINE_URL = "https://astrafilm.uscreen.tv" as const;
+
+/**
+ * Eventival VP — industry newsletter signup form.
+ * Shown in the footer in place of the donation block.
+ */
+export const INDUSTRY_NEWSLETTER_URL = "https://vp.eventival.com/astrafilmfestival/2025/custom-form/abonare-newsletter-site/edit" as const;
 
 /** Layout dimensions (px) matching Figma exactly */
 export const LAYOUT = {

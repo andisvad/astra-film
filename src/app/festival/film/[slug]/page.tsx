@@ -22,7 +22,19 @@ import { TrailerEmbed } from "@/components/ui/TrailerEmbed";
 import { LinkArrow } from "@/components/ui/LinkArrow";
 import type { Film } from "@/lib/types";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
+
+export async function generateStaticParams() {
+  try {
+    const films = await getFilms({ hasScreening: true, skipCustomForms: true, maxResult: 200 });
+    return films.map(f => {
+      const title = f.title_local || f.title_english || f.title_original;
+      return { slug: slugify(`${title}-${f.id}`) };
+    });
+  } catch {
+    return [];
+  }
+}
 
 /* ── Metadata list helper ─────────────────────────────────── */
 
@@ -59,7 +71,7 @@ function RelatedGrid({
 }) {
   if (films.length === 0) return null;
   return (
-    <section className="flex flex-col gap-6 md:gap-8 pb-10 md:pb-16 pt-5 px-5 md:px-16">
+    <section className="max-w-[1440px] mx-auto flex flex-col gap-6 md:gap-8 pb-10 md:pb-16 pt-5 px-5 md:px-16">
       <div className="flex flex-wrap gap-4 md:gap-8 items-center">
         <h2 className="text-[24px] md:text-[48px] font-bold font-['Barlow_Semi_Condensed'] leading-[1.4] text-[#231F20]">
           {title}
@@ -118,7 +130,7 @@ export default async function FilmPage({
     <main className="min-h-screen bg-white">
 
       {/* ── Breadcrumbs ──────────────────────────────────────── */}
-      <div className="px-5 md:px-16 pt-8 md:pt-[60px]">
+      <div className="max-w-[1440px] mx-auto px-5 md:px-16 pt-8 md:pt-[60px]">
         <nav className="text-[12px] font-['Barlow'] text-[#231F20] flex flex-wrap gap-1">
           <Link href="/" className="hover:underline">AFF</Link>
           <span className="mx-1">{">"}</span>
@@ -141,7 +153,7 @@ export default async function FilmPage({
 
       {/* ── Despre film ───────────────────────────────────────── */}
       {(film.synopsis || metadata.length > 0) && (
-        <section className="flex flex-col gap-10 lg:gap-20 pb-10 md:pb-16 pt-5 px-5 md:px-16">
+        <section className="max-w-[1440px] mx-auto flex flex-col gap-10 lg:gap-20 pb-10 md:pb-16 pt-5 px-5 md:px-16">
           {/* Two-column: heading | synopsis + metadata */}
           <div className="flex flex-col lg:flex-row gap-8 lg:gap-20 items-start">
             <div className="min-w-0 lg:w-[338px] lg:shrink-0">

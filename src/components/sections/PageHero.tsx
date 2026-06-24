@@ -41,7 +41,7 @@ export function PageHero({
   supertitle,
   title,
   description,
-  imageSrc = "/images/placeholders/placeholder-2.png",
+  imageSrc = "https://images.unsplash.com/photo-1610614961503-7beb611d1d3f?w=1200&q=80",
   mobileHeight = "lg",
   overlayOpacity = 70,
   className,

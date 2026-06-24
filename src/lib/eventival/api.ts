@@ -4,7 +4,7 @@
  * Toate funcțiile sunt async server-side cu ISR revalidate.
  */
 
-import { eventivalFetch } from "./client";
+import { eventivalFetch, eventivalUrl } from "./client";
 import type {
   EvFilm,
   EvScreening,
@@ -12,6 +12,7 @@ import type {
   EvVenue,
   EvFilmCategorization,
   EvFilmPackage,
+  EvPerson,
 } from "./types";
 
 /* ── TTL-uri cache ───────────────────────────────────────── */
@@ -198,25 +199,76 @@ export async function getFilmPackageById(id: number): Promise<EvFilmPackage | nu
   }
 }
 
-/** Fetch ALL people from Eventival (API ignores all filter params).
- *  Cached for 1 hour — callers filter in-memory by group name. */
-async function getAllPeople(): Promise<import("./types").EvPerson[]> {
+/**
+ * Two-level cache for /people — 17MB response exceeds Next.js 2MB fetch-cache limit.
+ *
+ * L1 — global memory: survives HMR module re-evaluation in dev (instant reads).
+ * L2 — file system (/tmp): survives process restarts (~200ms read vs 21s network fetch).
+ *
+ * Only the very first cold start ever hits the network.
+ */
+const PEOPLE_TTL_MS = TTL.team * 1000; // 1 hour in ms
+const PEOPLE_CACHE_FILE = "/tmp/ev-people-cache.json";
+
+const g = global as typeof global & {
+  _evPeopleCache?: { data: EvPerson[]; fetchedAt: number };
+};
+function getMemCache() { return g._evPeopleCache ?? null; }
+function setMemCache(v: { data: EvPerson[]; fetchedAt: number }) { g._evPeopleCache = v; }
+
+function readFileCache(): { data: EvPerson[]; fetchedAt: number } | null {
   try {
-    const data = await eventivalFetch<
-      { people?: import("./types").EvPerson[]; items?: import("./types").EvPerson[] }
-      | import("./types").EvPerson[]
-    >("people", {}, { revalidate: TTL.team });
-    if (Array.isArray(data)) return data;
-    if ("people" in data && Array.isArray(data.people)) return data.people;
-    if ("items" in data && Array.isArray(data.items)) return data.items;
-    return [];
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const fs = require("fs") as typeof import("fs");
+    const stat = fs.statSync(PEOPLE_CACHE_FILE);
+    if (Date.now() - stat.mtimeMs > PEOPLE_TTL_MS) return null;
+    const data = JSON.parse(fs.readFileSync(PEOPLE_CACHE_FILE, "utf8")) as EvPerson[];
+    return { data, fetchedAt: stat.mtimeMs };
+  } catch { return null; }
+}
+
+function writeFileCache(data: EvPerson[]): void {
+  try {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const fs = require("fs") as typeof import("fs");
+    fs.writeFileSync(PEOPLE_CACHE_FILE, JSON.stringify(data), "utf8");
+  } catch { /* ignore */ }
+}
+
+async function getAllPeople(): Promise<EvPerson[]> {
+  // L1: memory (instant)
+  const mem = getMemCache();
+  if (mem && Date.now() - mem.fetchedAt < PEOPLE_TTL_MS) return mem.data;
+
+  // L2: file system (~200ms — survives process restarts)
+  const file = readFileCache();
+  if (file) {
+    setMemCache(file);
+    return file.data;
+  }
+
+  // L3: network fetch (~21s — only on true cold start)
+  try {
+    const TOKEN = process.env.EVENTIVAL_API_TOKEN;
+    if (!TOKEN) throw new Error("EVENTIVAL_API_TOKEN not set");
+    const res = await fetch(eventivalUrl("people"), {
+      headers: { "x-api-key": TOKEN, Accept: "application/json" },
+      cache: "no-store",
+    });
+    if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
+    const raw = await res.json() as { people?: EvPerson[]; items?: EvPerson[] } | EvPerson[];
+    const data: EvPerson[] = Array.isArray(raw) ? raw : raw.people ?? raw.items ?? [];
+    writeFileCache(data);
+    setMemCache({ data, fetchedAt: Date.now() });
+    return data;
   } catch {
-    return [];
+    // Return stale data rather than failing the page
+    return getMemCache()?.data ?? [];
   }
 }
 
 /** All jury members, grouped by section (subgroup name). */
-export async function getJuryMembers(): Promise<import("./types").EvPerson[]> {
+export async function getJuryMembers(): Promise<EvPerson[]> {
   const all = await getAllPeople();
   return all.filter(p =>
     p.groups?.some(g => g.group?.name === "Jury")
@@ -224,7 +276,7 @@ export async function getJuryMembers(): Promise<import("./types").EvPerson[]> {
 }
 
 /** All festival team members. */
-export async function getTeamMembers(): Promise<import("./types").EvPerson[]> {
+export async function getTeamMembers(): Promise<EvPerson[]> {
   const all = await getAllPeople();
   return all.filter(p =>
     p.groups?.some(g => g.group?.name === "Festival team")

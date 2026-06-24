@@ -42,7 +42,7 @@ export function ScreeningsSection({
   if (screenings.length === 0) return null;
 
   return (
-    <section className="flex flex-col md:flex-row gap-6 md:gap-12 items-start pb-10 md:pb-16 pt-5 px-5 md:px-16">
+    <section className="max-w-[1440px] mx-auto flex flex-col md:flex-row gap-6 md:gap-12 items-start pb-10 md:pb-16 pt-5 px-5 md:px-16">
       {/* ── Left: heading + link ── */}
       <div className="flex-1 min-w-0">
         <div className="flex flex-wrap gap-4 md:gap-8 items-center">
